@@ -1,115 +1,59 @@
 # Intent
 
+## Product Outcome
+`alexhraber.github.io` is Alex H. Raber's personal GitHub Pages site, built automatically by Jekyll directly from the synced `README.md` content source (`alexhraber/alexhraber`).
+
+It presents an editorial, zero-JavaScript web experience highlighting:
+- **Hero & Telemetry**: Display typography, positioning bio, direct links to Decapod Labs, Bible Within Reach, and the published résumé PDF, paired with the signature warm-ember ASCII portrait and 4-column track-record telemetry band.
+- **Building Now (`#work`)**: Flagship cards for **Decapod**, **Darkmatter**, and the **Bible Within Reach** ministry (`biblewithinreach.app`).
+- **Open Source (`#opensource`)**: Architectural 2-column grid of active open-source projects (Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, Qwenputer for macOS).
+- **Career (`#career`)**: Chronological career ledger featuring Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager) with inset Embedded Enterprise Mandates (Coinbase, Zendesk, Metromile, AutoGrid), Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
+- **Selected Research (`#research`)**, **Toolkit (`#toolkit`)**, and **Contact Footer (`#contact`)**.
+
+## Scope
+| Area | In Scope | Proof Surface |
+|---|---|---|
+| Jekyll template (`index.html`) | Parse all `profile:*` markers from `README.md`, emit semantic HTML + OG/Twitter metadata + inline SVG favicon | Local Liquid verification + headless Chrome desktop/mobile screenshots |
+| Visual system (`assets/profile/site.css`) | Dark-terracotta/ember editorial design (`Barlow Condensed`, `DM Sans`, `IBM Plex Mono`), flagship cards, career ledger & inset client grid, responsive desktop/mobile layout | Desktop (1440px) & mobile (500px) visual review |
+| Synced content (`README.md`) | Exact mirror of `alexhraber/alexhraber` `README.md` | Diff parity check against `alexhraber` |
+
+## Constraints
+- **Stock GitHub Pages Jekyll compatibility**: Use only built-in Liquid 4.0 filters and `include_relative` (zero custom plugins or npm build chains).
+- **Zero client-side JavaScript**: Keep the homepage static HTML/CSS only, respecting `prefers-reduced-motion` and keyboard focus visibility.
+- **Single-source parity**: Content originates from `alexhraber/alexhraber` `README.md` via `.github/workflows/profile-readme-pr.yml`.
+- **Responsive fidelity**: Zero horizontal overflow across desktop (1440px) and mobile (390px–500px) viewports.
+
+## Acceptance Criteria
+- [x] All `profile:*` markers from `README.md` parse cleanly without Liquid `nil != empty` edge-case bugs.
+- [x] Desktop and mobile viewports render cleanly with zero horizontal overflow and balanced action bars.
+- [x] Zero runtime JavaScript dependencies; static HTML/CSS only.
+- [ ] `decapod validate` passes on the committed candidate.
+
 <!-- decapod:declared-capabilities:start -->
 
 ## Declared Capability Surfaces
+
+These declarations select authoring and proof obligations; they do not attest implemented runtime guarantees.
 
 - `background-processing`
 - `infrastructure-management`
 - `public-api`
 
 <!-- decapod:declared-capabilities:end -->
-## Product Outcome
-- ┌───────────────────────────────────────────────────────────────────────────────────────────────┐
 
-## What This Project Is
-unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb is a service_or_library project built using python.
-┌───────────────────────────────────────────────────────────────────────────────────────────────┐
+<!-- decapod:codebase-contract:start -->
 
-Key operating facts:
-- **Primary languages**: python
-- **Detected surfaces**: python
+## Codebase Contract Snapshot
 
-## Product View
-```mermaid
-flowchart LR
-  U[Primary User] --> P[unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb]
-  P --> O[User-visible Outcome]
-  P --> G[Proof Gates]
-  G --> E[Evidence Artifacts]
-```
-
-## Inferred Baseline
-- Repository: unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb
-- Product type: service_or_library
-- Primary languages: python
-- Detected surfaces: python
-
-## Scope
-| Area | In Scope | Proof Surface |
-|---|---|---|
-| Core workflow | Define a concrete user-visible workflow | Acceptance criteria + tests |
-| Data contracts | Document canonical inputs/outputs | [INTERFACES.md](./INTERFACES.md) and schema checks |
-| Delivery quality | Block promotion on broken proof surfaces | [VALIDATION.md](./VALIDATION.md) blocking gates |
-
-## Non-Goals (Falsifiable)
-| Non-goal | How to falsify |
-|---|---|
-| Feature creep beyond the primary outcome | Any PR adds capability not tied to outcome criteria |
-| Shipping without evidence | Missing validation artifacts for promoted changes |
-| Ambiguous ownership boundaries | Missing owner/system-of-record in interfaces |
-
-## Constraints
-- Technical: runtime, dependency, and topology boundaries are explicit.
-- Operational: deployment, rollback, and incident ownership are defined.
-- Security/compliance: sensitive data handling and authz are mandatory.
-
-## Acceptance Criteria (must be objectively testable)
-- [ ] Decapod validate passes, required tests pass, and promotion-relevant artifacts are present.
-- [ ] Non-functional targets are met (latency, reliability, cost, etc.).
-- [ ] Validation gates pass and artifacts are attached.
-- [ ] `pytest -q` passes for unit/integration scenarios
-- [ ] `ruff check .` passes for lint quality
-- [ ] `mypy .` passes for typed modules in production paths
-
-## Epistemic Custody Fields
-
-### Active Assumptions
-- [ ] List any assumptions made to proceed.
-- [ ] Flag assumptions that require future verification.
-
-### Confidence & Risk Level
-- **Confidence**: Low/Medium/High (Rationale: )
-- **Risk**: Low/Medium/High (Impact of wrong assumptions: )
-
-### Measured vs Inferred Facts
-| Fact | Source (Provenance) | Type (Measured/Inferred) |
-|---|---|---|
-| | | |
-
-### Unresolved Contradictions
-- [ ] List any evidence that conflicts with current assumptions or intent.
-
-### Deferred Questions
-- [ ] Questions to be answered later.
-
-### Stop Conditions
-- [ ] Explicit conditions under which the agent should stop and ask for help.
-
-### Proof Required Before Completion
-- [ ] Specific evidence needed to prove the outcome is met.
-
-## Tradeoffs Register
-| Decision | Benefit | Cost | Review Trigger |
-|---|---|---|---|
-| Simplicity vs extensibility | Faster iteration | Potential rework | Feature set expands |
-| Strict gates vs dev speed | Higher confidence | More upfront discipline | Lead time regressions |
-
-## First Implementation Slice
-- [ ] Define the smallest user-visible workflow to ship first.
-- [ ] Define required data/contracts for that workflow.
-- [ ] Define what is intentionally postponed until v2.
-
-## Open Questions (with decision deadlines)
-| Question | Owner | Deadline | Decision |
-|---|---|---|---|
-| Which interfaces are versioned at launch? | TBD | YYYY-MM-DD | |
-| Which non-functional target is hardest to hit? | TBD | YYYY-MM-DD | |
+- Tracked significant codebase files: 6 across `.github/` (2), `README.md/` (1), `assets/` (2), `scripts/` (1)
+- Core modules: 0 | Workflows: 2 | Integration targets: 0
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
+
 ## Codebase Attestation
 
-- Repository signal fingerprint: `162d727453cca2a95e36ecaf05911b8a2dd782c66ec4b1fa4f670d07b52128d8`
-- Significant implementation surfaces: `.github/` (1 files), `README.md/` (1 files)
-- Refreshed from the current codebase by `decapod specs.refresh`
+- Repository signal fingerprint: `3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

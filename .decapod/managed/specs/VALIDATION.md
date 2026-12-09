@@ -1,41 +1,7 @@
-# Validation## Validation Philosophy
+# Validation
+
+## Validation Philosophy
 > Validation is a release gate, not documentation theater.
-
-<!-- decapod:capability-overlay:background-processing:start -->
-
-## Background Processing Validation Overlay
-
-### Duplicate Delivery Tests
-- Same message delivered multiple times MUST produce same result
-- Idempotency key verification
-- Verify the declared delivery guarantee; do not claim exactly-once behavior without proof
-
-### Retry Tests
-- Configured retry/backoff policy verified
-- Configured retry bound or unbounded policy verified
-- Poison-work handling verified when the project declares it
-
-### Shutdown Tests
-- Graceful drain on signal
-- In-flight job completion or safe requeue
-- No data loss on forced termination
-<!-- decapod:capability-overlay:background-processing:end -->
-
-<!-- decapod:capability-overlay:public-api:start -->
-
-## Public API Validation Overlay
-
-### Contract Tests
-- All public endpoints MUST have contract tests
-- Request/response schema validation on every request
-- Compatibility regression tests for each version
-
-### Security Tests
-- Authentication bypass tests
-- Malformed input handling tests
-- Rate limit enforcement tests
-- Token expiry/revocation tests
-<!-- decapod:capability-overlay:public-api:end -->
 
 ## Validation Harness
 Define the test and verification harness used by this project.
@@ -137,10 +103,59 @@ flowchart LR
 - [ ] Failure-path tests cover retries/timeouts.
 - [ ] Docs/diagram/changelog updates included.
 
+<!-- decapod:capability-overlay:background-processing:start -->
+
+Generated capability obligations: `background-processing` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
+
+## Background Processing Validation Overlay
+
+### Duplicate Delivery Tests
+- Test repeated delivery against the declared duplicate-handling semantics, including side effects and limitations
+- Idempotency key verification
+- Verify the declared delivery guarantee; do not claim exactly-once behavior without proof
+
+### Retry Tests
+- Configured retry/backoff policy verified
+- Configured retry bound or unbounded policy verified
+- Poison-work handling verified when the project declares it
+
+### Shutdown Tests
+- Graceful drain on signal
+- In-flight job completion or safe requeue
+- Verify the declared durability and loss boundary on forced termination; record unsupported guarantees
+<!-- decapod:capability-overlay:background-processing:end -->
+
+<!-- decapod:capability-overlay:public-api:start -->
+
+Generated capability obligations: `public-api` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
+
+## Public API Validation Overlay
+
+### Contract Tests
+- All public endpoints MUST have contract tests
+- Request/response schema validation on every request
+- Compatibility regression tests for each version
+
+### Security Tests
+- Authentication bypass tests
+- Malformed input handling tests
+- Rate limit enforcement tests
+- Token expiry/revocation tests
+<!-- decapod:capability-overlay:public-api:end -->
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- CI workflows (2): `.github/workflows/decapod-validate.yml`, `.github/workflows/profile-readme-pr.yml`
+- Integration test targets (0): none detected
+<!-- decapod:codebase-contract:end -->
+
 <!-- decapod:codebase-attestation:start -->
+
 ## Codebase Attestation
 
-- Repository signal fingerprint: `162d727453cca2a95e36ecaf05911b8a2dd782c66ec4b1fa4f670d07b52128d8`
-- Significant implementation surfaces: `.github/` (1 files), `README.md/` (1 files)
-- Refreshed from the current codebase by `decapod specs.refresh`
+- Repository signal fingerprint: `3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

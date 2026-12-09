@@ -1,6 +1,41 @@
 # Interfaces
 
+## Liquid Parser Contract (`index.html` ← `README.md`)
+`index.html` initializes every parsed collection to an empty string or empty array (`'' | split: ''`) before splitting `README.md` so absent sections degrade gracefully without Liquid `nil` mismatches.
+
+- `profile:name`, `profile:roles`, `profile:summary`: Hero identity, `<title>`, `<meta name="description">`, and Open Graph / Twitter tags.
+- `profile:portrait`: Delegated to `_includes/profile-portrait.html`.
+- `profile:metrics`: Parsed on `<li` into `.metrics-grid` (`<strong>` value + `<small>` label).
+- `profile:flagship` & `profile:opensource`: Parsed on `<li` (`href="..."`, `<strong>` title, `<code>` tag, `<small>` description). Flagship entries whose tag contains `Ministry` or title contains `Bible` receive `.is-ministry` styling.
+- `profile:career`: Parsed on `<li` (`data-kind="role"` vs `data-kind="client"`, `<strong>` org, `<em>` role, `<code>` period/context, `<small>` description). Consecutive `client` entries group automatically into `.career-clients-block` / `.career-clients-grid`.
+- `profile:research`: Parsed on `<li` (`href="..."`, anchor title, `<small>` description).
+- `profile:tools` & `profile:domains`: Parsed from badge `alt="..."` attributes and middle-dot (`·`) separated domain names.
+- `profile:contact`: Parsed from `<a ` links; `data-profile-resume`, `decapodlabs.ai`, and `biblewithinreach.app` also populate hero action buttons.
+
+## Inbound Contracts
+- **Synced content (`README.md`)**: Delivered from `alexhraber/alexhraber` onto branch `sync-profile-readme` and reviewed via `.github/workflows/profile-readme-pr.yml`.
+- **Static assets**: `./assets/alex-raber-resume.pdf` and `./assets/profile/site.css` served directly by GitHub Pages.
+
+## Outbound Dependencies
+| Dependency | Purpose | Fallback / Handling |
+|---|---|---|
+| Google Fonts (`Barlow Condensed`, `DM Sans`, `IBM Plex Mono`) | Editorial display, body, and monospace typography | Local `@font-face` (`Display Fallback`), `system-ui`, and `ui-monospace` fallbacks |
+| External destinations (`decapodlabs.ai`, `biblewithinreach.app`, `github.com`, `linkedin.com`, `x.com`) | Outbound links from flagship, open-source, research, and contact sections | Plain `<a>` anchors; no third-party JS embeds |
+
+## Data Ownership
+- **`alexhraber/alexhraber.github.io` owns**: Visual presentation (`index.html`, `_includes/profile-portrait.html`, `assets/profile/site.css`) and Pages PR workflow (`.github/workflows/profile-readme-pr.yml`).
+- **`alexhraber/alexhraber` owns**: Authoritative profile content in `README.md`.
+
+## Failure Semantics
+| Failure Class | Detection | Recovery |
+|---|---|---|
+| Missing optional marker in `README.md` | Section guard evaluates empty array/string | Section cleanly omitted without breaking page layout |
+| Jekyll Liquid syntax error | GitHub Pages build failure | Fix Liquid tag/filter in `index.html` and re-verify locally |
+| Responsive layout overflow | Headless Chrome desktop/mobile screenshot verification | Adjust grid/breakpoint rules in `assets/profile/site.css` |
+
 <!-- decapod:capability-overlay:public-api:start -->
+
+Generated capability obligations: `public-api` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
 
 ## Public API Capability Overlay
 
@@ -21,76 +56,19 @@
 - Input validation MUST reject malformed requests with typed errors
 <!-- decapod:capability-overlay:public-api:end -->
 
-## Contract Principles
-- Prefer explicit schemas over implicit behavior.
-- Every mutating interface defines idempotency semantics.
-- Every failure path maps to a typed, documented error code.
+<!-- decapod:codebase-contract:start -->
 
-## Generated Contract Depth
-Generated interface specs should include:
-- API/CLI contracts with request/response schemas.
-- Read/write ownership for each storage path.
-- Idempotency and retry behavior for mutations.
-- Typed failure classes and recovery instructions.
+## Codebase Contract Snapshot
 
-## API / RPC Contracts
-| Interface | Method | Request Schema | Response Schema | Errors | Idempotency |
-|---|---|---|---|---|---|
-| `TODO` | `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
-
-## Event Consumers
-| Consumer | Event | Ordering Requirement | Retry Policy | DLQ Policy |
-|---|---|---|---|---|
-| `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
-
-## Outbound Dependencies
-| Dependency | Purpose | SLA | Timeout | Circuit-Breaker |
-|---|---|---|---|---|
-| `TODO` | `TODO` | `TODO` | `TODO` | `TODO` |
-
-## Inbound Contracts
-- API / RPC entrypoints:
-- CLI surfaces:
-- Event/webhook consumers:
-- Repository-detected surfaces: python
-
-## Data Ownership
-- Source-of-truth tables/collections:
-- Cross-boundary read models:
-- Consistency expectations:
-
-## Error Taxonomy Example (service_or_library)
-```python
-class ApiError(Exception):
-    def __init__(self, code: str, message: str) -> None:
-        self.code = code
-        self.message = message
-        super().__init__(f"{code}: {message}")
-```
-
-## Failure Semantics
-| Failure Class | Retry/Backoff | Client Contract | Observability |
-|---|---|---|---|
-| Validation | No retry | 4xx typed error | warn log + metric |
-| Dependency timeout | Exponential backoff | 503 with retryable code | error log + alert |
-| Conflict | Conditional retry | 409 with conflict detail | info log + metric |
-
-## Timeout Budget
-| Hop | Budget (ms) | Notes |
-|---|---|---|
-| Client -> Edge/API | 500 | Includes auth + routing |
-| API -> Domain | 300 | Includes validation |
-| Domain -> Store/Dependency | 200 | Includes retry overhead |
-
-## Interface Versioning
-- Version strategy (`v1`, date-based, semver):
-- Backward-compatibility guarantees:
-- Deprecation window and removal policy:
+- CLI/RPC/protocol surfaces (0): none detected
+- Manifest authority path: `.decapod/managed/.manifest.json`
+<!-- decapod:codebase-contract:end -->
 
 <!-- decapod:codebase-attestation:start -->
+
 ## Codebase Attestation
 
-- Repository signal fingerprint: `162d727453cca2a95e36ecaf05911b8a2dd782c66ec4b1fa4f670d07b52128d8`
-- Significant implementation surfaces: `.github/` (1 files), `README.md/` (1 files)
-- Refreshed from the current codebase by `decapod specs.refresh`
+- Repository signal fingerprint: `3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

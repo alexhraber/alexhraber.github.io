@@ -1,25 +1,5 @@
 # Security
 
-<!-- decapod:capability-overlay:public-api:start -->
-
-## Public API Security Overlay
-
-### Authentication Requirements
-- All public endpoints MUST validate authentication tokens
-- Token validation MUST include expiry, revocation, and scope checks
-- Anonymous access MUST be explicitly documented and justified
-
-### Input Validation
-- All request bodies MUST be validated against schemas
-- Reject requests with unknown fields (strict schema validation)
-- Size limits MUST be enforced on all request bodies
-
-### Rate Limiting
-- Limits and enforcement boundaries MUST be selected for this deployment
-- Clustered enforcement behavior MUST be documented when applicable
-- Client-visible throttling behavior MUST be part of the contract when applicable
-<!-- decapod:capability-overlay:public-api:end -->
-
 ## Threat Model
 ```mermaid
 flowchart LR
@@ -100,10 +80,40 @@ Describe the security primitives and security controls implemented in this repos
 - **Input Validation**: Strictly validate all inputs at trust boundaries.
 - **Secure Storage**: Encrypt sensitive data at rest and in transit.
 
+<!-- decapod:capability-overlay:public-api:start -->
+
+Generated capability obligations: `public-api` is declared for this project. These are decisions and proof requirements, not claims of implemented behavior. Resolve each against project source and tests; record unsupported or non-applicable mechanisms explicitly.
+
+## Public API Security Overlay
+
+### Authentication Requirements
+- All public endpoints MUST validate authentication tokens
+- Token validation MUST include expiry, revocation, and scope checks
+- Anonymous access MUST be explicitly documented and justified
+
+### Input Validation
+- All request bodies MUST be validated against schemas
+- Reject requests with unknown fields (strict schema validation)
+- Size limits MUST be enforced on all request bodies
+
+### Rate Limiting
+- Limits and enforcement boundaries MUST be selected for this deployment
+- Clustered enforcement behavior MUST be documented when applicable
+- Client-visible throttling behavior MUST be part of the contract when applicable
+<!-- decapod:capability-overlay:public-api:end -->
+
+<!-- decapod:codebase-contract:start -->
+
+## Codebase Contract Snapshot
+
+- Security/policy/auth surfaces (0): none detected
+<!-- decapod:codebase-contract:end -->
+
 <!-- decapod:codebase-attestation:start -->
+
 ## Codebase Attestation
 
-- Repository signal fingerprint: `162d727453cca2a95e36ecaf05911b8a2dd782c66ec4b1fa4f670d07b52128d8`
-- Significant implementation surfaces: `.github/` (1 files), `README.md/` (1 files)
-- Refreshed from the current codebase by `decapod specs.refresh`
+- Repository signal fingerprint: `3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

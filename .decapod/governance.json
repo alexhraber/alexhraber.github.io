@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "baseline": {
+    "accepted_commit": "b98c9a65b5997b4bd5cd0686a21a73f63a6809b8",
+    "policy": {
+      "change_control": {
+        "requires_human_review": true,
+        "requires_issue": true,
+        "requires_validation": true
+      },
+      "new_capability_rule": "A new capability claim requires a named artifact, bounded command, and falsifier before promotion.",
+      "review_policy": "Review changes to claims, evidence status, or proof gates in a pull request."
+    },
+    "unresolved": {
+      "claim:environment-refresh-enables-validation:question:remote-ci-parity": {
+        "decision_impact": "A mismatch would require CI image or bootstrap changes in the upstream Decapod issue.",
+        "id": "remote-ci-parity",
+        "owner": "alexhraber",
+        "question": "Does the GitHub Actions runner reproduce the local containerized validation result?",
+        "status": "open"
+      }
+    }
+  },
+  "change": {
+    "id": "change_01M9C509X1ATCREBB580NCH55X",
+    "base_commit": "b98c9a65b5997b4bd5cd0686a21a73f63a6809b8",
+    "target_base": "origin/master"
+  },
+  "claims": {
+    "claim-pages-contract": {
+      "statement": "index.html and assets/profile/site.css render all synced README.md profile:* sections cleanly across desktop and mobile without runtime JavaScript",
+      "falsifier": "python3 scripts/check_site.py exits non-zero or desktop/mobile renders fail visual layout verification",
+      "status": "supported",
+      "proof_refs": [
+        "scripts/check_site.py"
+      ]
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "ckpt-pages-revamp",
+      "summary": "Upgrade alexhraber.github.io Jekyll template, styles, synced README, and living specs",
+      "input_digest": "sha256:d1550ec4ab84f1dc69d2ee2168e0a5810a8c23efd305d59c7e3b9d376a6bf377"
+    },
+    {
+      "id": "ckpt-pages-validated",
+      "summary": "Refresh v0.182.1 entrypoints, .gitignore whitelist, approved plan, and complete living specs",
+      "input_digest": "sha256:e68b79a1bffa10bb7668d2e3f55d3acc69c8021d6b3dd660d10452e1472a8eb0"
+    },
+    {
+      "id": "ckpt-pages-final",
+      "summary": "Complete ARCHITECTURE.md section groups and remove init .bak files",
+      "input_digest": "sha256:cc49b9681437327d99f8bc7c322aefd9eb80c3a2a51d545d9c5d15468b53f8af"
+    },
+    {
+      "id": "ckpt-pages-green",
+      "summary": "Complete ARCHITECTURE.md scaffold section groups",
+      "input_digest": "sha256:9c3fe746c05c210b9dac3c6effd5090615b93ce4e04d9541cb1c4d8a9f16b7de"
+    },
+    {
+      "id": "ckpt-pages-proof",
+      "summary": "Add static site verification script, proof profile contract, and falsifiable claim",
+      "input_digest": "sha256:3fc954377b7068e9b94e0ca634f8901ec140afdd8011b17f5c6b4a0cda1a9fe3"
+    },
+    {
+      "id": "ckpt-pages-reviews",
+      "summary": "Bind checkpoint to reviewed living specs and static site proof contract",
+      "input_digest": "sha256:51fbdcdf8073923bbb35cdceea3b019e45bb9f790301e77a3cdd3deadd6b3575"
+    },
+    {
+      "id": "ckpt-pages-complete",
+      "summary": "Upgrade alexhraber.github.io Jekyll template, CSS, synced README, living specs, v0.182.1 entrypoints, and static proof contract",
+      "input_digest": "sha256:51fbdcdf8073923bbb35cdceea3b019e45bb9f790301e77a3cdd3deadd6b3575"
+    },
+    {
+      "id": "ckpt-pages-ready",
+      "summary": "Upgrade alexhraber.github.io Jekyll template, CSS, synced README, living specs, v0.182.1 entrypoints, and verified static proof contract",
+      "input_digest": "sha256:af4cbda230ab38761883c0683e77255be134cb2b180571c5f1b3ae3293b38d71"
+    }
+  ],
+  "intents": {
+    "intent:change_01M9C509X1ATCREBB580NCH55X": {
+      "acceptance_criteria": [],
+      "assumptions": [],
+      "boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "constraints": [
+        "root"
+      ],
+      "created_sequence": 1,
+      "id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+      "instruction_origin": {
+        "source_ref": "caller:unverified"
+      },
+      "out_of_scope": [],
+      "proof_requirements": [],
+      "raw_intent": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "refined_intent": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "status": "refined",
+      "updated_sequence": 3
+    }
+  },
+  "sections": {
+    "plan": {
+      "constraints": {
+        "file_touch_budget": null,
+        "forbidden_paths": []
+      },
+      "deferred_questions": [],
+      "human_questions": [],
+      "intent": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "phases": [],
+      "proof_hooks": [
+        "decapod validate"
+      ],
+      "schema_version": "1.1.0",
+      "spec_reviews": [
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/ARCHITECTURE.md",
+          "reason": "Updated Jekyll architecture map, static rendering flow, CSS responsive architecture, and ADRs",
+          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
+          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "spec_material_hash": "7ad6ec9586026ab2200dd6a3173f7e7ec56aae736c12642a061bc4bb242a83f0"
+        },
+        {
+          "disposition": "updated",
+          "path": ".decapod/managed/specs/INTERFACES.md",
+          "reason": "Updated Liquid parser contract, outbound font/link dependencies, data ownership, and failure semantics to match index.html and scripts/check_site.py",
+          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
+          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "spec_material_hash": "1c1e5160a52361ca62f7fa4c71f929fb9a52e54a1c85cbbfe59f1c46971e2968"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/OPERATIONS.md",
+          "reason": "GitHub Pages builds from master and profile-readme-pr.yml remains unchanged; rollback is standard git revert",
+          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
+          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "spec_material_hash": "1c6e2a2585e800487d904f8b18bbed1fd606fd050981cd703e847431f49bdab7"
+        },
+        {
+          "disposition": "unchanged_with_reason",
+          "path": ".decapod/managed/specs/SECURITY.md",
+          "reason": "Zero-JavaScript static Jekyll HTML/CSS site with no secrets, accounts, or telemetry",
+          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
+          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
+        }
+      ],
+      "state": "APPROVED",
+      "stop_conditions": [],
+      "title": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "todo_ids": [
+        "code_01m9c4z0zxt183em"
+      ],
+      "unknowns": [],
+      "unresolved_contradictions": [],
+      "updated_at": "1796778957Z"
+    },
+    "trajectory": {
+      "active_boundaries": [
+        "Current claimed task and isolated work branch"
+      ],
+      "artifact_hash": "sha256:b8d52e113bf6cdcc1f12ca45ae1a0faf169112143e204ec0f8b8ce176536361e",
+      "checks": [
+        {
+          "name": "desktop-1440-render",
+          "status": "passed"
+        },
+        {
+          "name": "liquid-marker-parse",
+          "status": "passed"
+        },
+        {
+          "name": "mobile-500-render",
+          "status": "passed"
+        }
+      ],
+      "current_phase": "intent",
+      "custody": {
+        "events": [
+          {
+            "event_id": "event:2",
+            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "kind": "created",
+            "sequence": 2
+          },
+          {
+            "event_id": "event:3",
+            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "kind": "refined",
+            "sequence": 3
+          },
+          {
+            "detail": "trajectory:branch_01M9C50A2JCJN52CEZA7YFY7NS",
+            "event_id": "event:4",
+            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "kind": "trajectory_step_recorded",
+            "sequence": 4
+          }
+        ],
+        "knowledge_candidates": [],
+        "next_sequence": 4,
+        "schema_version": "1.1.0",
+        "trajectories": {
+          "branch_01M9C50A2JCJN52CEZA7YFY7NS": {
+            "evidence_only": true,
+            "id": "branch_01M9C50A2JCJN52CEZA7YFY7NS",
+            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "steps": [
+              {
+                "action": "trajectory.record",
+                "custody_event_id": "event:4",
+                "observations": [
+                  "index.html",
+                  "assets/profile/site.css",
+                  "_includes/profile-portrait.html",
+                  "README.md",
+                  "index.html",
+                  "assets/profile/site.css",
+                  "README.md",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/INTENT.md",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  "Rendered index.html from synced README.md and verified desktop (1440px) and mobile (500px) screenshots in headless Chrome"
+                ],
+                "proof_refs": [
+                  "liquid-marker-parse",
+                  "desktop-1440-render",
+                  "mobile-500-render"
+                ],
+                "scope": [
+                  "root"
+                ],
+                "sequence": 4,
+                "validation_findings": []
+              }
+            ]
+          }
+        }
+      },
+      "declared_commands": [],
+      "destination": "pull request",
+      "evidence": [
+        "Rendered index.html from synced README.md and verified desktop (1440px) and mobile (500px) screenshots in headless Chrome"
+      ],
+      "inspected_files": [
+        "README.md",
+        "_includes/profile-portrait.html",
+        "assets/profile/site.css",
+        "index.html"
+      ],
+      "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTENT.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        "README.md",
+        "assets/profile/site.css",
+        "index.html"
+      ],
+      "next_transitions": [
+        "Refine plan and declare falsifiable checks"
+      ],
+      "repo_scope": [
+        "root"
+      ],
+      "run_id": "branch_01M9C50A2JCJN52CEZA7YFY7NS",
+      "schema_version": "1.1.0",
+      "shortcut_risk_signals": [],
+      "task_id": "code_01m9c4z0zxt183em",
+      "tool_calls": [],
+      "unresolved_assumptions": []
+    }
+  },
+  "legacy_digests": {
+    ".decapod/governance/claims.json": "sha256:509bc4eb8df3e8c0ee63ef5a771792e7e835e8d9ccb08009b32f2f904523c33f",
+    ".decapod/governance/plan.json": "sha256:11ca156d6457a66401c1d030c40e70b3a4aa9dd0c28b0a061ccf17e3d58128ba",
+    ".decapod/governance/trajectory.json": "sha256:8d63cf8dbe2e3b142298a6963ca695ae8c807ae87a0850224a22b6139eaecf9a",
+    ".decapod/governance/validation.json": "sha256:0a94f8a0fddcbdcb4ebd56bbf3d832dfb5d8a8542b1344400e12a47c9fb537eb"
+  }
+}

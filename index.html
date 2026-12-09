@@ -14,37 +14,96 @@ The markers in README.md define the content for each homepage section.
 {%- assign roles = role_parts[1] | split: '-->' | first | strip -%}
 {%- assign role_items = roles | split: '·' -%}
 
+{%- assign summary_text = '' -%}
+{%- assign summary_parts = readme | split: '<!-- profile:summary -->' -%}
+{%- if summary_parts.size > 1 -%}
+  {%- assign summary_text = summary_parts[1] | split: '<!-- /profile:summary -->' | first | strip_html | strip -%}
+{%- endif -%}
+
+{%- assign metric_items = '' | split: '' -%}
+{%- assign metrics_parts = readme | split: '<!-- profile:metrics -->' -%}
+{%- if metrics_parts.size > 1 -%}
+  {%- assign metric_items = metrics_parts[1] | split: '<!-- /profile:metrics -->' | first | split: '<li' -%}
+{%- endif -%}
+
+{%- assign flagship_items = '' | split: '' -%}
+{%- assign flagship_parts = readme | split: '<!-- profile:flagship -->' -%}
+{%- if flagship_parts.size > 1 -%}
+  {%- assign flagship_items = flagship_parts[1] | split: '<!-- /profile:flagship -->' | first | split: '<li' -%}
+{%- endif -%}
+
+{%- assign opensource_items = '' | split: '' -%}
+{%- assign opensource_parts = readme | split: '<!-- profile:opensource -->' -%}
+{%- if opensource_parts.size > 1 -%}
+  {%- assign opensource_items = opensource_parts[1] | split: '<!-- /profile:opensource -->' | first | split: '<li' -%}
+{%- endif -%}
+
+{%- assign career_items = '' | split: '' -%}
+{%- assign career_parts = readme | split: '<!-- profile:career -->' -%}
+{%- if career_parts.size > 1 -%}
+  {%- assign career_items = career_parts[1] | split: '<!-- /profile:career -->' | first | split: '<li' -%}
+{%- endif -%}
+
+{%- assign research_items = '' | split: '' -%}
 {%- assign research_parts = readme | split: '<!-- profile:research -->' -%}
-{%- assign research_items = research_parts[1] | split: '<!-- /profile:research -->' | first | split: '<li>' -%}
+{%- if research_parts.size > 1 -%}
+  {%- assign research_items = research_parts[1] | split: '<!-- /profile:research -->' | first | split: '<li' -%}
+{%- endif -%}
+
+{%- assign tool_items = '' | split: '' -%}
 {%- assign tools_parts = readme | split: '<!-- profile:tools -->' -%}
-{%- assign tool_items = tools_parts[1] | split: '<!-- /profile:tools -->' | first | split: '<img ' -%}
+{%- if tools_parts.size > 1 -%}
+  {%- assign tool_items = tools_parts[1] | split: '<!-- /profile:tools -->' | first | split: '<img ' -%}
+{%- endif -%}
+
+{%- assign domains = '' | split: '' -%}
 {%- assign domains_parts = readme | split: '<!-- profile:domains -->' -%}
-{%- assign domains = domains_parts[1] | split: '<!-- /profile:domains -->' | first | split: '·' -%}
+{%- if domains_parts.size > 1 -%}
+  {%- assign domains = domains_parts[1] | split: '<!-- /profile:domains -->' | first | split: '·' -%}
+{%- endif -%}
+
+{%- assign contact_links = '' | split: '' -%}
 {%- assign contact_parts = readme | split: '<!-- profile:contact -->' -%}
-{%- assign contact_links = contact_parts[1] | split: '<!-- /profile:contact -->' | first | split: '<a ' -%}
+{%- if contact_parts.size > 1 -%}
+  {%- assign contact_links = contact_parts[1] | split: '<!-- /profile:contact -->' | first | split: '<a ' -%}
+{%- endif -%}
+
 {%- for contact_link in contact_links offset:1 -%}
   {%- assign tag = contact_link | split: '>' | first -%}
   {%- if tag contains 'data-profile-resume' -%}
     {%- assign resume_url = tag | split: 'href="' | last | split: '"' | first -%}
-    {%- break -%}
+  {%- elsif tag contains 'decapodlabs.ai' -%}
+    {%- assign decapod_url = tag | split: 'href="' | last | split: '"' | first -%}
+  {%- elsif tag contains 'biblewithinreach.app' -%}
+    {%- assign bwr_url = tag | split: 'href="' | last | split: '"' | first -%}
   {%- endif -%}
 {%- endfor -%}
 
 {%- assign artwork_parts = readme | split: '<pre>' -%}
 {%- assign banner = artwork_parts[1] | split: '</pre>' | first | default: '' -%}
 {%- assign artwork = banner | remove: '<!-- profile:portrait -->' | remove: '<!-- /profile:portrait -->' -%}
+{%- assign meta_desc = summary_text | default: roles -%}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#100e0d">
-  <meta name="description" content="{{ profile_name | escape_once }}. {{ roles | escape_once }}. Selected research, tools, and contact information.">
+  <meta name="description" content="{{ profile_name | escape_once }} — {{ meta_desc | escape_once | truncate: 200 }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alexhraber.github.io/">
+  <meta property="og:title" content="{{ profile_name | escape_once }} — {{ roles | escape_once }}">
+  <meta property="og:description" content="{{ meta_desc | escape_once | truncate: 200 }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@raberhalex">
+  <meta name="twitter:title" content="{{ profile_name | escape_once }}">
+  <meta name="twitter:description" content="{{ meta_desc | escape_once | truncate: 200 }}">
   <link rel="canonical" href="https://alexhraber.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23100e0d'/%3E%3Ctext x='32' y='45' font-size='40' text-anchor='middle' fill='%23ff854c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
   <title>{{ profile_name | escape_once }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=DM+Sans:wght@400;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&amp;family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
   <link rel="stylesheet" href="./assets/profile/site.css">
 </head>
 <body id="top">
@@ -53,6 +112,9 @@ The markers in README.md define the content for each homepage section.
   <header class="site-header frame">
     <a class="wordmark" href="#top"><span aria-hidden="true">✦</span> {{ profile_name | escape_once }}</a>
     <nav aria-label="Main navigation">
+      {% if flagship_items.size > 1 %}<a href="#work">Building</a>{% endif %}
+      {% if opensource_items.size > 1 %}<a href="#opensource">Open Source</a>{% endif %}
+      {% if career_items.size > 1 %}<a href="#career">Career</a>{% endif %}
       {% if research_items.size > 1 %}<a href="#research">Research</a>{% endif %}
       {% if tool_items.size > 1 or domains.size > 0 %}<a href="#toolkit">Toolkit</a>{% endif %}
       {% if contact_links.size > 1 %}<a href="#contact">Contact</a>{% endif %}
@@ -66,13 +128,36 @@ The markers in README.md define the content for each homepage section.
         {% if role_items.size > 0 %}
         <p class="roles">{% for role in role_items %}{% unless forloop.first %} <span>·</span> {% endunless %}{{ role | strip | escape_once }}{% endfor %}</p>
         {% endif %}
+        {% if summary_text != empty %}
+        <p class="hero-summary">{{ summary_text | escape_once }}</p>
+        {% endif %}
         <div class="hero-actions">
-          {% if research_items.size > 1 %}<a class="button button-primary" href="#research">Explore research <span aria-hidden="true">↓</span></a>{% endif %}
+          {% if flagship_items.size > 1 %}<a class="button button-primary" href="#work">Explore work <span aria-hidden="true">↓</span></a>{% elsif research_items.size > 1 %}<a class="button button-primary" href="#research">Explore research <span aria-hidden="true">↓</span></a>{% endif %}
+          {% if decapod_url %}<a class="button button-secondary" href="{{ decapod_url | escape_once }}">Decapod Labs <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if bwr_url %}<a class="button button-secondary" href="{{ bwr_url | escape_once }}">Bible Within Reach <span aria-hidden="true">↗</span></a>{% endif %}
           {% if resume_url %}<a class="button button-secondary" href="{{ resume_url | escape_once }}">Résumé <span aria-hidden="true">↗</span></a>{% endif %}
         </div>
       </div>
       {% include profile-portrait.html banner=banner name=profile_name %}
     </section>
+
+    {% if metric_items.size > 1 %}
+    <section class="metrics-bar" aria-label="Track record highlights">
+      <ul class="metrics-grid">
+        {% for item in metric_items offset:1 %}
+        {% assign entry = item | split: '</li>' | first %}
+        {% assign metric_val = entry | split: '<strong>' | last | split: '</strong>' | first | strip_html | strip %}
+        {% assign metric_lbl = entry | split: '<small>' | last | split: '</small>' | first | strip_html | strip %}
+        {% if metric_val != empty %}
+        <li>
+          <span class="metric-value">{{ metric_val | escape_once }}</span>
+          {% if metric_lbl != empty %}<span class="metric-label">{{ metric_lbl | escape_once }}</span>{% endif %}
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
 
     {% if artwork != empty %}
     <details class="ascii-artwork">
@@ -83,16 +168,168 @@ The markers in README.md define the content for each homepage section.
     </details>
     {% endif %}
 
+    {% if flagship_items.size > 1 %}
+    <section id="work" class="section flagship" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title" class="section-title"><span aria-hidden="true">✦</span> Building Now</h2>
+        <p class="section-kicker">Products, Open Source &amp; Ministry</p>
+      </div>
+      <ul class="flagship-grid">
+        {% for item in flagship_items offset:1 %}
+        {% assign entry = item | split: '</li>' | first %}
+        {% assign item_url = entry | split: 'href="' | last | split: '"' | first %}
+        {% assign item_title = entry | split: '<strong>' | last | split: '</strong>' | first | strip_html | strip %}
+        {% if entry contains '<code>' %}
+          {% assign item_tag = entry | split: '<code>' | last | split: '</code>' | first | strip_html | strip %}
+        {% else %}
+          {% assign item_tag = '' %}
+        {% endif %}
+        {% if entry contains '<small>' %}
+          {% assign item_desc = entry | split: '<small>' | last | split: '</small>' | first | strip_html | strip %}
+        {% else %}
+          {% assign item_desc = '' %}
+        {% endif %}
+        {% assign is_ministry = false %}
+        {% if item_tag contains 'Ministry' or item_title contains 'Bible' %}
+          {% assign is_ministry = true %}
+        {% endif %}
+        <li class="flagship-item{% if is_ministry %} is-ministry{% endif %}">
+          <a class="flagship-card" href="{{ item_url | escape_once }}">
+            <div class="flagship-top">
+              {% if item_tag != empty %}<span class="eyebrow">{{ item_tag | escape_once }}</span>{% endif %}
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>{{ item_title | escape_once }}</h3>
+            {% if item_desc != empty %}<p>{{ item_desc | escape_once }}</p>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if opensource_items.size > 1 %}
+    <section id="opensource" class="section opensource" aria-labelledby="opensource-title">
+      <div class="section-head">
+        <h2 id="opensource-title" class="section-title"><span aria-hidden="true">✦</span> Open Source</h2>
+        <p class="section-kicker">Systems, Governance, Security &amp; AI Tooling</p>
+      </div>
+      <ul class="oss-grid">
+        {% for item in opensource_items offset:1 %}
+        {% assign entry = item | split: '</li>' | first %}
+        {% assign item_url = entry | split: 'href="' | last | split: '"' | first %}
+        {% assign item_title = entry | split: '<strong>' | last | split: '</strong>' | first | strip_html | strip %}
+        {% if entry contains '<code>' %}
+          {% assign item_tag = entry | split: '<code>' | last | split: '</code>' | first | strip_html | strip %}
+        {% else %}
+          {% assign item_tag = '' %}
+        {% endif %}
+        {% if entry contains '<small>' %}
+          {% assign item_desc = entry | split: '<small>' | last | split: '</small>' | first | strip_html | strip %}
+        {% else %}
+          {% assign item_desc = '' %}
+        {% endif %}
+        <li>
+          <a class="oss-card" href="{{ item_url | escape_once }}">
+            <div class="oss-head">
+              <div>
+                {% if item_tag != empty %}<span class="eyebrow">{{ item_tag | escape_once }}</span>{% endif %}
+                <h3>{{ item_title | escape_once }}</h3>
+              </div>
+              <span class="oss-arrow" aria-hidden="true">↗</span>
+            </div>
+            {% if item_desc != empty %}<p>{{ item_desc | escape_once }}</p>{% endif %}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if career_items.size > 1 %}
+    <section id="career" class="section career" aria-labelledby="career-title">
+      <div class="section-head">
+        <h2 id="career-title" class="section-title"><span aria-hidden="true">✦</span> Career</h2>
+        {% if resume_url %}<a class="section-action" href="{{ resume_url | escape_once }}">Full Résumé PDF <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+      <ol class="career-timeline">
+        {%- assign in_clients = false -%}
+        {%- for item in career_items offset:1 -%}
+          {%- assign entry = item | split: '</li>' | first -%}
+          {%- assign is_client = false -%}
+          {%- if entry contains 'data-kind="client"' -%}
+            {%- assign is_client = true -%}
+          {%- endif -%}
+          {%- assign org_name = entry | split: '<strong>' | last | split: '</strong>' | first | strip_html | strip -%}
+          {%- assign role_name = entry | split: '<em>' | last | split: '</em>' | first | strip_html | strip -%}
+          {%- if entry contains '<code>' -%}
+            {%- assign period_text = entry | split: '<code>' | last | split: '</code>' | first | strip_html | strip -%}
+          {%- else -%}
+            {%- assign period_text = '' -%}
+          {%- endif -%}
+          {%- if entry contains '<small>' -%}
+            {%- assign role_desc = entry | split: '<small>' | last | split: '</small>' | first | strip_html | strip -%}
+          {%- else -%}
+            {%- assign role_desc = '' -%}
+          {%- endif -%}
+
+          {%- if is_client -%}
+            {%- unless in_clients -%}
+              {%- assign in_clients = true -%}
+        <li class="career-clients-block">
+          <p class="career-clients-heading">Embedded Enterprise Mandates · via EverOps</p>
+          <ul class="career-clients-grid">
+            {%- endunless -%}
+            <li class="career-client-card">
+              <div class="career-client-head">
+                <h4>{{ org_name | escape_once }}</h4>
+                {% if period_text != empty %}<span class="career-badge">{{ period_text | escape_once }}</span>{% endif %}
+              </div>
+              <p class="career-client-role">{{ role_name | escape_once }}</p>
+              {% if role_desc != empty %}<p class="career-client-desc">{{ role_desc | escape_once }}</p>{% endif %}
+            </li>
+          {%- else -%}
+            {%- if in_clients -%}
+              {%- assign in_clients = false -%}
+          </ul>
+        </li>
+            {%- endif -%}
+        <li class="career-role">
+          <div class="career-meta">
+            {% if period_text != empty %}<span class="career-period">{{ period_text | escape_once }}</span>{% endif %}
+          </div>
+          <div class="career-body">
+            <h3>{{ org_name | escape_once }}</h3>
+            <p class="career-role-title">{{ role_name | escape_once }}</p>
+            {% if role_desc != empty %}<p class="career-desc">{{ role_desc | escape_once }}</p>{% endif %}
+          </div>
+        </li>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if in_clients -%}
+          </ul>
+        </li>
+        {%- endif -%}
+      </ol>
+    </section>
+    {% endif %}
+
     {% if research_items.size > 1 %}
     <section id="research" class="section research" aria-labelledby="research-title">
-      <h2 id="research-title" class="section-title"><span aria-hidden="true">✦</span> Selected research</h2>
+      <div class="section-head">
+        <h2 id="research-title" class="section-title"><span aria-hidden="true">✦</span> Selected Research</h2>
+        <p class="section-kicker">Papers &amp; Security Write-ups</p>
+      </div>
       <ul class="research-list">
         {% for item in research_items offset:1 %}
         {% assign entry = item | split: '</li>' | first %}
         {% assign research_url = entry | split: 'href="' | last | split: '"' | first %}
-        {% assign research_title = entry | split: '</a>' | first | strip_html | strip %}
-        {% assign description_parts = entry | split: '<small>' %}
-        {% assign description = description_parts[1] | split: '</small>' | first | strip_html | strip %}
+        {% assign research_title = entry | split: '</a>' | first | split: 'href="' | last | split: '">' | last | strip_html | strip %}
+        {% if entry contains '<small>' %}
+          {% assign description = entry | split: '<small>' | last | split: '</small>' | first | strip_html | strip %}
+        {% else %}
+          {% assign description = '' %}
+        {% endif %}
         <li>
           <a class="research-link" href="{{ research_url | escape_once }}">
             <div>
@@ -153,7 +390,7 @@ The markers in README.md define the content for each homepage section.
           {% assign image_alt = anchor | split: 'alt="' %}
           {% assign contact_text = image_alt[1] | split: '"' | first | strip %}
         {% endif %}
-        {% if contact_text != empty %}
+        {% if contact_text != empty and contact_url != 'https://alexhraber.github.io/' %}
         <li><a href="{{ contact_url | escape_once }}">{{ contact_text | escape_once }} <span aria-hidden="true">↗</span></a></li>
         {% endif %}
         {% endfor %}

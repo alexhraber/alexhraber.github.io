@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.1.0",
+  "template_version": "scaffold-v3",
+  "generated_at": "1796778907Z",
+  "repo_signal_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
+  "declared_capabilities": [
+    "background-processing",
+    "infrastructure-management",
+    "public-api"
+  ],
+  "capability_definition_version": "1.0.0",
+  "config_input_hash": "bc57c2ccf217a5160a42618593f3a3648c5ce91812580284bddb1b27164a535d",
+  "spec_input_hash": "e4f228729b24ea2d39e91576b61108b5aba7d1c1d3b9e1c7f74d8d112df1cb0c",
+  "decapod_release": "0.182.1",
+  "entrypoints": [
+    {
+      "path": "AGENTS.md",
+      "template_hash": "c5d0c3225f50acd0dd20cf8d38de8a017ba8f69fc0d8502092b35187668ae295",
+      "content_hash": "c5d0c3225f50acd0dd20cf8d38de8a017ba8f69fc0d8502092b35187668ae295",
+      "fingerprint": "09827315f174dc37adbd7c0f0c912053af6d7b6096880de02996502feb4e82c8"
+    },
+    {
+      "path": "CLAUDE.md",
+      "template_hash": "2551327d7ee3c8530542c14d271b36846e2b4ab05b2bcb3b1ed25797f0f02708",
+      "content_hash": "2551327d7ee3c8530542c14d271b36846e2b4ab05b2bcb3b1ed25797f0f02708",
+      "fingerprint": "a4d4e671757234a2e6332f04e501ca001cc388efc06cb18c8e39b4e3cb49b68d"
+    },
+    {
+      "path": "GEMINI.md",
+      "template_hash": "34066e889c8bb06e33b77b56dbea192724d02a09c70fbb8a891a648d6e342b4c",
+      "content_hash": "34066e889c8bb06e33b77b56dbea192724d02a09c70fbb8a891a648d6e342b4c",
+      "fingerprint": "c7cbc59b59560bedae3742e4da11dd6a90c220a74cb324621e8a704cab3f383e"
+    },
+    {
+      "path": "CODEX.md",
+      "template_hash": "c5b80bdc0c60389d28d13ef2c8b1e92810b4caa01808a7053812f0f992ebb265",
+      "content_hash": "c5b80bdc0c60389d28d13ef2c8b1e92810b4caa01808a7053812f0f992ebb265",
+      "fingerprint": "77688e5348a8aa2ff5cd1ad7a4b792050ab423e69b5ace766b2edb170a5982cc"
+    }
+  ],
+  "files": [
+    {
+      "path": ".decapod/managed/specs/README.md",
+      "template_hash": "6957cf384fae78bcc966182ee914b88230c0cbaea909b7b406c53bece8bbfe6c",
+      "content_hash": "441a287866e46abd4468056646f9cd3e268b5dffeaac4111009b119a82494a61",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/INTENT.md",
+      "template_hash": "e6c06430e23ca87ae33169a6b1f9c70a3fd283655f5b5b29755fb83181f989e9",
+      "content_hash": "0fe9df4b2d4d7f147d21bbadec5227e9e824d4ce989636cae3c89d11d497eed3",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/ARCHITECTURE.md",
+      "template_hash": "f81224214db72e367670029174b0b69cf21ea2240d14ba936257324f2a9449d7",
+      "content_hash": "3187154f4ade26b8350d4224b3fc7d3b151e2f99a01d39e1776d2389da9ac8b8",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/INTERFACES.md",
+      "template_hash": "15cc8c3bbfe951da695384106eb78a44c7af28ddc002bcc83c8a7770229fe999",
+      "content_hash": "dd52dd940134cc4378fd9db5677f5aaab2b724c0547779e7275442cda4cc461b",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/VALIDATION.md",
+      "template_hash": "8e22417cbcbd602159a516e761bdf78173fc4f27bac6d92d91a4ccb968534395",
+      "content_hash": "2ede713a76abd683d78564e16086cb37eab5ac57345e06b8999c0a6ff1906232",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/SEMANTICS.md",
+      "template_hash": "3a79850c94b81e29c6462a7ea70d45198252e3eeba2132c6e9206f7b4e4a5829",
+      "content_hash": "75ec75f3cef2a40a0bf2198b0041eb574aeedfc03eb23d09ce2e066139a132d9",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/OPERATIONS.md",
+      "template_hash": "54ab819ae22bea9f786793a37196749cbacd72c60f58108898e9db044c534acf",
+      "content_hash": "1f36940f4efeb733f884c9e5b76bc662e1b090fd00084f85c8b751d714b321fa",
+      "fingerprint": ""
+    },
+    {
+      "path": ".decapod/managed/specs/SECURITY.md",
+      "template_hash": "b283bdc62b7c2fce411becf6b31928d1b3502da28be7ad618531e3e1820fc147",
+      "content_hash": "88abfab7726475dbf2c57075248d1021f092e630956b2fde426193e8b082ac14",
+      "fingerprint": ""
+    }
+  ]
+}

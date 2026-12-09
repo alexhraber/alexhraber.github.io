@@ -5,7 +5,6 @@
 .decapod/workspaces
 .decapod/generated/*
 !.decapod/data/
-!.decapod/data/knowledge.promotions.jsonl
 !.decapod/generated/Dockerfile
 !.decapod/generated/context/
 !.decapod/generated/context/*.json
@@ -21,17 +20,14 @@
 !.decapod/generated/specs/*.md
 !.decapod/generated/specs/.manifest.json
 .decapod/managed/*
-.decapod/governance/workunits/
 !.decapod/managed/
 !.decapod/managed/Dockerfile.decapod
 !.decapod/managed/specs/
 !.decapod/managed/specs/*.md
-!.decapod/managed/specs/.manifest.json
 !.decapod/
 !.decapod/managed/
 !.decapod/managed/specs/
 !.decapod/managed/specs/*.md
-!.decapod/managed/specs/.manifest.json
 !.decapod/governance/
 !.decapod/governance/*.json
-.decapod/governance/workunits/
+!.decapod/managed/.manifest.json

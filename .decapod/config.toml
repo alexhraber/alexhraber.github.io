@@ -12,14 +12,14 @@ entrypoints = [
 ]
 
 [repo]
-product_name = "unknown-todo-01kydd-agent-unknown-cicd-01kyddx4j1yh1gxb"
-product_summary = "`background-processing`"
-architecture_direction = "Composable repository architecture with explicit boundaries and proof-backed delivery invariants."
-product_type = "service_or_library"
-done_criteria = "Decapod validate passes, required tests pass, and promotion-relevant artifacts are present."
+product_name = "alexhraber.github.io"
+product_summary = "Personal GitHub Pages site for Alex H. Raber built with Jekyll directly from the synced profile README."
+architecture_direction = "Static Jekyll site (index.html, _includes/profile-portrait.html, assets/profile/site.css) rendering structured sections parsed from README.md markers with zero runtime JS."
+product_type = "documentation_or_site"
+done_criteria = "Jekyll homepage renders all profile sections cleanly on desktop and mobile; decapod validate passes."
 base_branch = "master"
-primary_languages = ["python"]
-detected_surfaces = ["python"]
+primary_languages = ["html", "css", "markdown"]
+detected_surfaces = ["html", "css", "jekyll", "github-actions"]
 external_tracker = false
 container_workspaces = true
 mode = "local"
@@ -34,7 +34,37 @@ protected_paths = []
 approval_categories = ["destructive_operations"]
 
 [proof]
+validation_buildkite_preflights = false
+
+[[proof.commands]]
+name = "site-static"
+command = "python3"
+args = ["scripts/check_site.py"]
+description = "Verify index.html Jekyll structure, CSS/PDF assets, and README marker parsing"
+required = true
+
+[proof.repository_contract]
+reviewed_commands_digest = "sha256:7acab278bed6323e3e3421c27bc1acccce70f440bf240cdfb7b0d206d731abd3"
+
+[proof.repository_contract.executions.site-static]
+directory = "."
+program = "/usr/bin/python3"
+timeout_seconds = 60
+
+[proof.repository_contract.executions.site-static.environment]
+
+[proof.repository_contract.executions.site-static.toolchain_files]
+python3 = "/usr/bin/python3"
+
+[[proof.repository_contract.source_coverage]]
+source = ".github/workflows/profile-readme-pr.yml"
+ci_only = true
 commands = []
+reason = "GitHub Actions workflow opens/updates pull requests from sync-profile-readme using github.token; local static proof verifies Jekyll template and marker parsing without GitHub API mutations."
+
+[proof.required_profile]
+id = "repo.pr-readiness.v1"
+reviewed_sources_digest = "sha256:0b939c5d174f3bdccae1fc535253408e3c7460d935b231b92678557dade8b4f4"
 
 [custody]
 isolation = "container"
