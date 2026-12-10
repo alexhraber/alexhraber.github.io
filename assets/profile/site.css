@@ -250,6 +250,9 @@ ul, ol {
 /* Portrait */
 
 .portrait {
+  --portrait-angle: 172deg;
+  --portrait-highlight: #def9e4;
+  --portrait-lowlight: #53bf7a;
   position: relative;
   isolation: isolate;
   container-type: size;
@@ -308,12 +311,15 @@ ul, ol {
   font: 600 min(16px, calc(145cqi / var(--portrait-columns)), calc(92cqb / var(--portrait-rows)))/0.99 var(--mono);
   font-variant-ligatures: none;
   transform: translate(-50%, -50%);
+}
+
+.portrait :is(pre, .ascii-ripple) {
   filter: drop-shadow(0 0 12px #65d68b6b);
 }
 
 @supports (background-clip: text) {
   .portrait pre {
-    background: linear-gradient(172deg, #def9e4 0%, var(--accent-bright) 33%, var(--accent) 65%, #53bf7a);
+    background: linear-gradient(var(--portrait-angle), var(--portrait-highlight), var(--accent-bright) 33%, var(--accent) 65%, var(--portrait-lowlight));
     background-clip: text;
     color: transparent;
   }
@@ -405,6 +411,7 @@ ul, ol {
 }
 
 .ascii-scroll {
+  position: relative;
   overflow-x: auto;
   padding: 20px;
   border-top: 1px solid var(--line);
@@ -417,6 +424,15 @@ ul, ol {
   color: var(--accent-bright);
   font: 500 clamp(0.65rem, 1.19vw, 1rem)/1.1 var(--mono);
   font-variant-ligatures: none;
+}
+
+.ascii-ripple {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ascii-ripple-source {
+  opacity: 0;
 }
 
 /* Section Scaffolding */
