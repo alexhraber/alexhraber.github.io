@@ -3,7 +3,7 @@
 ## Product Outcome
 `alexhraber.github.io` is Alex H. Raber's personal GitHub Pages site, built automatically by Jekyll directly from the synced `README.md` content source (`alexhraber/alexhraber`).
 
-It presents an editorial, zero-JavaScript web experience highlighting:
+It presents a static editorial site with an optional ASCII hover effect, highlighting:
 - **Hero & Telemetry**: Display typography, positioning bio, direct links to Decapod Labs, Bible Within Reach, and the published résumé PDF, paired with the green ASCII portrait and 4-column track-record telemetry band.
 - **Building Now (`#work`)**: Flagship cards for **Decapod**, **Darkmatter**, and the **Bible Within Reach** ministry (`biblewithinreach.app`).
 - **Open Source (`#opensource`)**: Architectural 2-column grid of active open-source projects (Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, Qwenputer for macOS).
@@ -19,7 +19,8 @@ It presents an editorial, zero-JavaScript web experience highlighting:
 
 ## Constraints
 - **Stock GitHub Pages Jekyll compatibility**: Use only built-in Liquid 4.0 filters and `include_relative` (zero custom plugins or npm build chains).
-- **Zero client-side JavaScript**: Keep the homepage static HTML/CSS only, respecting `prefers-reduced-motion` and keyboard focus visibility.
+- **Optional motion**: Pointer hover sends gentle waves through both ASCII views while keeping their glyphs visible at the cursor. The artwork stays static for touch and reduced-motion users and remains readable and selectable with JavaScript disabled.
+- **Favicon**: The green star and dark green background match the homepage palette.
 - **Single-source parity**: Content originates from `alexhraber/alexhraber` `README.md` via `.github/workflows/profile-readme-pr.yml`.
 - **Responsive fidelity**: Zero horizontal overflow across desktop (1440px) and mobile (390px–500px) viewports.
 - **Visual polish**: Use green highlights, portrait lighting, and subtle shadows to distinguish surfaces and interactive states while preserving the homepage’s layout, copy, and typography. Show equivalent emphasis for keyboard focus, with stationary cards when reduced motion is requested.
@@ -27,7 +28,7 @@ It presents an editorial, zero-JavaScript web experience highlighting:
 ## Acceptance Criteria
 - [x] All `profile:*` markers from `README.md` parse cleanly without Liquid `nil != empty` edge-case bugs.
 - [x] Desktop and mobile viewports render cleanly with zero horizontal overflow and balanced action bars.
-- [x] Zero runtime JavaScript dependencies; static HTML/CSS only.
+- [x] The homepage and ASCII artwork render with JavaScript disabled. The hover effect uses browser APIs without external runtime dependencies.
 - [ ] `decapod validate` passes on the committed candidate.
 
 <!-- decapod:declared-capabilities:start -->
