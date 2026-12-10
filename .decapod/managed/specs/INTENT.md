@@ -22,6 +22,7 @@ It presents an editorial, zero-JavaScript web experience highlighting:
 - **Zero client-side JavaScript**: Keep the homepage static HTML/CSS only, respecting `prefers-reduced-motion` and keyboard focus visibility.
 - **Single-source parity**: Content originates from `alexhraber/alexhraber` `README.md` via `.github/workflows/profile-readme-pr.yml`.
 - **Responsive fidelity**: Zero horizontal overflow across desktop (1440px) and mobile (390px–500px) viewports.
+- **Visual polish**: Use green highlights, portrait lighting, and subtle shadows to distinguish surfaces and interactive states while preserving the homepage’s layout, copy, and typography. Show equivalent emphasis for keyboard focus, with stationary cards when reduced motion is requested.
 
 ## Acceptance Criteria
 - [x] All `profile:*` markers from `README.md` parse cleanly without Liquid `nil != empty` edge-case bugs.
