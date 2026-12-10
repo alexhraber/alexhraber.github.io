@@ -7,18 +7,18 @@
 
 :root {
   color-scheme: dark;
-  --ground: #100e0d;
-  --panel: #181412;
-  --panel-elevated: #201a16;
-  --ink: #f6e9d7;
-  --muted: #c1afa1;
-  --subtle: #968375;
-  --line: #3d3029;
-  --line-strong: #5a4437;
-  --accent: #ff854c;
-  --accent-bright: #ffad78;
-  --gold: #e6bf78;
-  --gold-line: #5b4a2b;
+  --ground: #0c120e;
+  --panel: #121c15;
+  --panel-elevated: #19271d;
+  --ink: #edf5eb;
+  --muted: #b2c4b5;
+  --subtle: #8d9f90;
+  --line: #2c4033;
+  --line-strong: #3e5847;
+  --accent: #65d68b;
+  --accent-bright: #a4edb8;
+  --ministry-accent: #c0db92;
+  --ministry-line: #485a37;
   --display: "Barlow Condensed", "Arial Narrow", Impact, "Display Fallback", sans-serif;
   --body: "DM Sans", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -154,7 +154,7 @@ ul, ol {
   justify-content: center;
   align-items: flex-start;
   padding: clamp(36px, 5vw, 60px) clamp(22px, 4.5vw, 64px);
-  background: radial-gradient(ellipse at 0 0, #231a14, transparent 72%);
+  background: radial-gradient(ellipse at 0 0, var(--panel-elevated), transparent 72%);
 }
 
 .hero-copy:has(+ .portrait) {
@@ -230,7 +230,7 @@ ul, ol {
 
 .button-secondary {
   border-color: var(--line-strong);
-  background: #14100e;
+  background: var(--ground);
   color: var(--ink);
 }
 
@@ -248,8 +248,8 @@ ul, ol {
   overflow: hidden;
   border-left: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 52% 53%, #642d1a 0%, #3a1b13 44%, transparent 78%),
-    #1c100d;
+    radial-gradient(ellipse at 52% 53%, #254b31 0%, #173122 44%, transparent 78%),
+    #101c14;
 }
 
 .portrait::before {
@@ -257,9 +257,9 @@ ul, ol {
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(90deg, transparent 49.8%, #f9b38918 50%, transparent 50.2%),
-    linear-gradient(transparent 49.8%, #f9b38918 50%, transparent 50.2%),
-    radial-gradient(circle, #ffb98c55 0.7px, transparent 1px) 50% 50% / 14px 14px;
+    linear-gradient(90deg, transparent 49.8%, #a4edb818 50%, transparent 50.2%),
+    linear-gradient(transparent 49.8%, #a4edb818 50%, transparent 50.2%),
+    radial-gradient(circle, #a4edb855 0.7px, transparent 1px) 50% 50% / 14px 14px;
   content: "";
 }
 
@@ -267,12 +267,12 @@ ul, ol {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(0deg, #f2632e32, transparent 48%);
+  background: linear-gradient(0deg, #48b66d32, transparent 48%);
   content: "";
 }
 
 .portrait-registration {
-  --mark: #ffb287b0;
+  --mark: #a4edb8b0;
   --corner: 15px;
   position: absolute;
   inset: clamp(13px, 4cqi, 24px);
@@ -294,16 +294,16 @@ ul, ol {
   left: 50%;
   width: max-content;
   margin: 0;
-  color: #ff9962;
+  color: var(--accent-bright);
   font: 600 min(16px, calc(145cqi / var(--portrait-columns)), calc(92cqb / var(--portrait-rows)))/0.99 var(--mono);
   font-variant-ligatures: none;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 12px #ff763d6b);
+  filter: drop-shadow(0 0 12px #65d68b6b);
 }
 
 @supports (background-clip: text) {
   .portrait pre {
-    background: linear-gradient(172deg, #ffe7b8 0%, #ffb680 33%, #ff9059 65%, #f86531);
+    background: linear-gradient(172deg, #def9e4 0%, var(--accent-bright) 33%, var(--accent) 65%, #53bf7a);
     background-clip: text;
     color: transparent;
   }
@@ -314,7 +314,7 @@ ul, ol {
 .metrics-bar {
   border: 1px solid var(--line);
   border-top: 0;
-  background: #14110f;
+  background: var(--ground);
 }
 
 .metrics-grid {
@@ -466,7 +466,7 @@ ul, ol {
 
 .section-action:hover {
   border-color: var(--accent);
-  background: #241913;
+  background: var(--panel-elevated);
   color: var(--accent-bright);
 }
 
@@ -497,37 +497,37 @@ ul, ol {
   padding: clamp(22px, 2.8vw, 32px);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
-  background: linear-gradient(180deg, #211813 0%, var(--panel) 48%);
+  background: linear-gradient(180deg, var(--panel-elevated) 0%, var(--panel) 48%);
   transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
 .flagship-card:hover {
   border-color: var(--accent);
-  background: linear-gradient(180deg, #2b1d15 0%, #1c1613 55%);
+  background: linear-gradient(180deg, #203426 0%, var(--panel-elevated) 55%);
   transform: translateY(-2px);
 }
 
 .flagship-item.is-ministry .flagship-card {
-  border-top-color: var(--gold);
-  background: linear-gradient(180deg, #221c13 0%, var(--panel) 50%);
+  border-top-color: var(--ministry-accent);
+  background: linear-gradient(180deg, #222c1b 0%, var(--panel) 50%);
 }
 
 .flagship-item.is-ministry .flagship-card:hover {
-  border-color: var(--gold);
-  background: linear-gradient(180deg, #2a2216 0%, #1c1712 55%);
+  border-color: var(--ministry-accent);
+  background: linear-gradient(180deg, #2b3a22 0%, #192317 55%);
 }
 
 .flagship-item.is-ministry .eyebrow {
-  color: var(--gold);
+  color: var(--ministry-accent);
 }
 
 .flagship-item.is-ministry .card-arrow {
-  border-color: var(--gold-line);
-  color: var(--gold);
+  border-color: var(--ministry-line);
+  color: var(--ministry-accent);
 }
 
 .flagship-item.is-ministry .flagship-card:hover .card-arrow {
-  background: var(--gold);
+  background: var(--ministry-accent);
   color: var(--ground);
 }
 
@@ -545,7 +545,7 @@ ul, ol {
   flex: 0 0 auto;
   width: 34px;
   height: 34px;
-  border: 1px solid #684331;
+  border: 1px solid var(--line-strong);
   color: var(--accent-bright);
   font: 500 1.05rem/1 var(--mono);
   transition: background-color 160ms ease, color 160ms ease;
@@ -594,7 +594,7 @@ ul, ol {
 }
 
 .oss-card:hover {
-  background: #231914;
+  background: var(--panel-elevated);
 }
 
 .oss-head {
@@ -652,7 +652,7 @@ ul, ol {
 .career-role:first-child {
   border-left: 3px solid var(--accent);
   padding-left: calc(clamp(14px, 2.5vw, 28px) - 3px);
-  background: #221813;
+  background: var(--panel-elevated);
 }
 
 .career-meta {
@@ -702,7 +702,7 @@ ul, ol {
   padding: clamp(18px, 2.6vw, 28px);
   border-bottom: 1px solid var(--line);
   border-left: 2px solid var(--line-strong);
-  background: #14110f;
+  background: var(--ground);
 }
 
 .career-clients-heading {
@@ -783,11 +783,11 @@ ul, ol {
 .research-list li:first-child .research-link {
   border-left: 3px solid var(--accent);
   padding-left: calc(clamp(14px, 3vw, 34px) - 3px);
-  background-color: #251913;
+  background-color: var(--panel-elevated);
 }
 
 .research-list li .research-link:hover {
-  background-color: #322016;
+  background-color: #203426;
   color: var(--accent-bright);
 }
 
@@ -810,7 +810,7 @@ ul, ol {
   place-items: center;
   width: clamp(37px, 4.5vw, 52px);
   aspect-ratio: 1;
-  border: 1px solid #684331;
+  border: 1px solid var(--line-strong);
   color: var(--accent-bright);
   font: 400 clamp(1.3rem, 2.3vw, 1.9rem)/1 var(--mono);
   transition: background-color 180ms ease, color 180ms ease;
@@ -904,7 +904,7 @@ ul, ol {
 }
 
 .footer-inner h2 span {
-  color: #fff1df;
+  color: #244b32;
 }
 
 .contact-links {
@@ -920,7 +920,7 @@ ul, ol {
   gap: 11px;
   min-height: 44px;
   padding: 8px 14px;
-  border: 1px solid #492416;
+  border: 1px solid var(--ground);
   font: 600 0.8rem/1.2 var(--mono);
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -937,7 +937,7 @@ ul, ol {
   gap: 9px;
   min-height: 44px;
   padding-top: 10px;
-  border-top: 1px solid #49241680;
+  border-top: 1px solid #0c120e80;
   font: 600 0.78rem/1.2 var(--mono);
 }
 
