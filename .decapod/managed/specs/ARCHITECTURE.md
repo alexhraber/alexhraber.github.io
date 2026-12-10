@@ -1,18 +1,18 @@
 # Architecture
 
 ## Direction
-Static GitHub Pages Jekyll site (`index.html`, `_includes/profile-portrait.html`, `assets/profile/site.css`) that compiles directly from the synced `README.md` via Liquid `include_relative` and deterministic marker splitting, requiring zero JavaScript and zero build plugins beyond stock GitHub Pages Jekyll.
+GitHub Pages Jekyll site that compiles directly from the synced `README.md` via Liquid `include_relative` and deterministic marker splitting. Stock Jekyll builds the site, and HTML and CSS render all default content.
 
 ## What This Project Is
 `alexhraber.github.io` is Alex H. Raber's personal website hosted on GitHub Pages. It transforms the structured HTML comment sections of `README.md` into a dark green editorial site covering his flagship work (Decapod, Darkmatter, Bible Within Reach), open-source ecosystem, career ledger, selected research, toolkit, and contact links.
 
 Architectural principles:
-- **Zero-JS static delivery**: Pure semantic HTML and modern CSS (`grid`, `container-type`, custom properties) with no runtime scripts or trackers.
+- **Progressive enhancement**: Semantic HTML and CSS render the page and ASCII artwork. A dependency-free browser module adds the optional hover animation.
 - **Content/presentation separation**: All prose and entries live in `README.md`; layout, visual hierarchy, and responsive presentation live in `index.html`, `_includes/profile-portrait.html`, and `assets/profile/site.css`.
 - **Graceful Liquid degradation**: Every parsed section initializes to an empty string or empty array so missing optional markers never render broken markup.
 
 ## Current Facts
-- Runtime/languages: HTML/Liquid (`index.html`, `_includes/profile-portrait.html`), CSS (`assets/profile/site.css`), Markdown (`README.md`), GitHub Actions YAML.
+- Runtime/languages: HTML/Liquid (`index.html`, `_includes/profile-portrait.html`), CSS (`assets/profile/site.css`), JavaScript (`assets/profile/ascii-ripple.js`), Markdown (`README.md`), GitHub Actions YAML.
 - Detected surfaces: GitHub Pages Jekyll static site, automated README sync PR workflow.
 - Product type: `documentation_or_site`.
 
@@ -20,6 +20,7 @@ Architectural principles:
 - `index.html`: Jekyll/Liquid homepage template parsing `<!-- profile:* -->` sections from `README.md` into semantic sections (`header`, `main`, `.hero`, `.metrics-bar`, `#work`, `#opensource`, `#career`, `#research`, `#toolkit`, `footer#contact`).
 - `_includes/profile-portrait.html`: Extracts the framed ASCII portrait between `<!-- profile:portrait -->` and `<!-- /profile:portrait -->` and computes `--portrait-columns` and `--portrait-rows`.
 - `assets/profile/site.css`: Responsive stylesheet defining the dark green theme, yellow-green accent for Bible Within Reach, telemetry strip, flagship cards, open-source 2-column grid, career timeline with nested 2x2 client mandates grid, and mobile breakpoints (`1020px`, `960px`, `720px`).
+- `assets/profile/ascii-ripple.js`: Reads the rendered ASCII text and native font metrics, then draws a pointer-local displacement on a temporary canvas. The animation settles on pointer exit and pauses for text selection and reduced motion.
 - `README.md`: Synced copy of `alexhraber/alexhraber` `README.md`.
 - `assets/alex-raber-resume.pdf`: Published résumé PDF served statically at `./assets/alex-raber-resume.pdf`.
 - `.github/workflows/profile-readme-pr.yml`: Opens or updates a pull request from `sync-profile-readme` into `master` whenever `alexhraber/alexhraber` pushes a README update.
@@ -27,16 +28,16 @@ Architectural principles:
 ## Data Flows
 - `alexhraber/alexhraber` pushes synced `README.md` commits to branch `sync-profile-readme`.
 - `.github/workflows/profile-readme-pr.yml` opens or refreshes a reviewable pull request into `master`.
-- Upon merge to `master`, GitHub Pages runs Jekyll, evaluating `index.html` and `_includes/profile-portrait.html` against `README.md` and publishing static HTML/CSS/PDF artifacts to `https://alexhraber.github.io/`.
+- Upon merge to `master`, GitHub Pages runs Jekyll, evaluating `index.html` and `_includes/profile-portrait.html` against `README.md` and publishing the generated HTML and static assets to `https://alexhraber.github.io/`.
 
 ## Strongest Existing Primitives
 - `_includes/profile-portrait.html`: Deterministic Liquid extraction of the framed ASCII portrait and dimension calculation.
-- `index.html`: Zero-JS Liquid marker parser with safe empty-array initialization and semantic HTML output.
+- `index.html`: Liquid marker parser with safe empty-array initialization and semantic HTML output.
 - `assets/profile/site.css`: Dark green CSS palette and responsive grid breakpoints.
 
 ## Store Boundaries
 - **Upstream content store**: `alexhraber/alexhraber` `README.md` is authoritative for all profile text and links.
-- **Presentation store**: `alexhraber/alexhraber.github.io` `master` owns `index.html`, `_includes/profile-portrait.html`, and `assets/profile/site.css`.
+- **Presentation store**: `alexhraber/alexhraber.github.io` `master` owns `index.html`, `_includes/profile-portrait.html`, and the client assets in `assets/profile/`.
 
 ## Happy Path Sequence
 ```text
@@ -71,16 +72,16 @@ flowchart LR
 ## Execution Path
 - **Ingress**: `sync-profile-readme` branch updates arrive from `alexhraber/alexhraber` and open/refresh a PR via `.github/workflows/profile-readme-pr.yml`.
 - **Build**: Merging to `master` triggers GitHub Pages Jekyll evaluation of `index.html` and `_includes/profile-portrait.html` against `README.md`.
-- **Delivery**: Static HTML, `assets/profile/site.css`, and `assets/alex-raber-resume.pdf` publish to `https://alexhraber.github.io/`.
+- **Delivery**: Static HTML, CSS, the ASCII hover module, and the PDF résumé publish to `https://alexhraber.github.io/`.
 
 ## Concurrency and Runtime Model
-- **Execution model**: Build-time static compilation in Jekyll with zero client-side JavaScript execution.
+- **Execution model**: Jekyll compiles the site at build time. The optional ASCII enhancement allocates a canvas and schedules animation frames only during pointer interaction and settling.
 - **Isolation boundaries**: `.github/workflows/profile-readme-pr.yml` serializes PR management under `concurrency: { group: profile-readme-pr, cancel-in-progress: false }`.
 
 ## Data and Contracts
 - **Inbound contracts**: Marked sections inside `README.md` (`profile:name`, `profile:roles`, `profile:portrait`, `profile:summary`, `profile:metrics`, `profile:flagship`, `profile:opensource`, `profile:career`, `profile:research`, `profile:tools`, `profile:domains`, `profile:contact`).
-- **Outbound contracts**: Static HTML/CSS web page and downloadable PDF résumé at `https://alexhraber.github.io/`.
-- **Data ownership**: `alexhraber.github.io` owns Jekyll templates and CSS; `alexhraber/alexhraber` owns canonical `README.md` content.
+- **Outbound contracts**: Static homepage with optional client-side ASCII motion and a downloadable PDF résumé at `https://alexhraber.github.io/`.
+- **Data ownership**: `alexhraber.github.io` owns the Jekyll templates and client assets. `alexhraber/alexhraber` owns canonical `README.md` content.
 
 ## ADR Register
 | ADR | Title | Status | Rationale | Date |
