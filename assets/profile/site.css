@@ -142,8 +142,9 @@ ul, ol {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
   min-height: 590px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   background: var(--panel);
+  box-shadow: 0 18px 48px #0005;
 }
 
 .hero-copy {
@@ -154,7 +155,9 @@ ul, ol {
   justify-content: center;
   align-items: flex-start;
   padding: clamp(36px, 5vw, 60px) clamp(22px, 4.5vw, 64px);
-  background: radial-gradient(ellipse at 0 0, var(--panel-elevated), transparent 72%);
+  background:
+    linear-gradient(145deg, #a4edb809, transparent 55%),
+    radial-gradient(ellipse at 0 0, var(--panel-elevated), transparent 72%);
 }
 
 .hero-copy:has(+ .portrait) {
@@ -173,6 +176,7 @@ ul, ol {
 .hero h1 > span {
   display: block;
   color: var(--accent);
+  text-shadow: 0 6px 32px #65d68b26;
 }
 
 .roles {
@@ -209,9 +213,10 @@ ul, ol {
   min-height: 44px;
   padding: 9px 13px;
   border: 1px solid transparent;
+  border-radius: 4px;
   font: 600 0.75rem/1.2 var(--mono);
   white-space: nowrap;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
 }
 
 .button span {
@@ -219,23 +224,26 @@ ul, ol {
 }
 
 .button-primary {
-  background: var(--accent);
+  background: linear-gradient(180deg, #edf5eb36, transparent) var(--accent);
+  box-shadow: 0 4px 16px #65d68b29;
   color: var(--ground);
 }
 
-.button-primary:hover {
-  background: var(--accent-bright);
-  color: var(--ground);
+.button-primary:is(:hover, :focus-visible) {
+  background-color: var(--accent-bright);
+  box-shadow: 0 4px 20px #65d68b42;
 }
 
 .button-secondary {
   border-color: var(--line-strong);
   background: var(--ground);
+  box-shadow: inset 0 1px #edf5eb0c;
   color: var(--ink);
 }
 
-.button-secondary:hover {
+.button-secondary:is(:hover, :focus-visible) {
   border-color: var(--accent);
+  background-color: var(--panel-elevated);
   color: var(--accent-bright);
 }
 
@@ -248,7 +256,7 @@ ul, ol {
   overflow: hidden;
   border-left: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 52% 53%, #254b31 0%, #173122 44%, transparent 78%),
+    radial-gradient(ellipse at 52% 48%, #2b5438, #173122 48%, transparent 78%),
     #101c14;
 }
 
@@ -259,7 +267,7 @@ ul, ol {
   background:
     linear-gradient(90deg, transparent 49.8%, #a4edb818 50%, transparent 50.2%),
     linear-gradient(transparent 49.8%, #a4edb818 50%, transparent 50.2%),
-    radial-gradient(circle, #a4edb855 0.7px, transparent 1px) 50% 50% / 14px 14px;
+    radial-gradient(circle, #a4edb83d 0.7px, transparent 1px) 50% 50% / 14px 14px;
   content: "";
 }
 
@@ -267,7 +275,9 @@ ul, ol {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(0deg, #48b66d32, transparent 48%);
+  background:
+    radial-gradient(ellipse at 50% 46%, transparent 36%, #0c120e86),
+    linear-gradient(0deg, #48b66d32, transparent 48%);
   content: "";
 }
 
@@ -491,30 +501,30 @@ ul, ol {
 }
 
 .flagship-card {
+  --card-accent: var(--accent);
+  --card-tint: #65d68b14;
   display: flex;
   flex-direction: column;
   width: 100%;
   padding: clamp(22px, 2.8vw, 32px);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
-  background: linear-gradient(180deg, var(--panel-elevated) 0%, var(--panel) 48%);
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  border-top: 3px solid var(--card-accent);
+  border-radius: 6px;
+  background: linear-gradient(150deg, var(--card-tint), transparent 62%) var(--panel);
+  box-shadow: 0 8px 24px #0003;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.flagship-card:hover {
-  border-color: var(--accent);
-  background: linear-gradient(180deg, #203426 0%, var(--panel-elevated) 55%);
+.flagship-card:is(:hover, :focus-visible) {
+  border-color: var(--card-accent);
+  background-color: var(--panel-elevated);
+  box-shadow: 0 12px 32px #0005;
   transform: translateY(-2px);
 }
 
 .flagship-item.is-ministry .flagship-card {
-  border-top-color: var(--ministry-accent);
-  background: linear-gradient(180deg, #222c1b 0%, var(--panel) 50%);
-}
-
-.flagship-item.is-ministry .flagship-card:hover {
-  border-color: var(--ministry-accent);
-  background: linear-gradient(180deg, #2b3a22 0%, #192317 55%);
+  --card-accent: var(--ministry-accent);
+  --card-tint: #c0db9217;
 }
 
 .flagship-item.is-ministry .eyebrow {
@@ -524,11 +534,6 @@ ul, ol {
 .flagship-item.is-ministry .card-arrow {
   border-color: var(--ministry-line);
   color: var(--ministry-accent);
-}
-
-.flagship-item.is-ministry .flagship-card:hover .card-arrow {
-  background: var(--ministry-accent);
-  color: var(--ground);
 }
 
 .flagship-top {
@@ -546,13 +551,14 @@ ul, ol {
   width: 34px;
   height: 34px;
   border: 1px solid var(--line-strong);
+  border-radius: 4px;
   color: var(--accent-bright);
   font: 500 1.05rem/1 var(--mono);
   transition: background-color 160ms ease, color 160ms ease;
 }
 
-.flagship-card:hover .card-arrow {
-  background: var(--accent);
+.flagship-card:is(:hover, :focus-visible) .card-arrow {
+  background: var(--card-accent);
   color: var(--ground);
 }
 
@@ -889,7 +895,7 @@ ul, ol {
 .site-footer {
   margin-top: clamp(64px, 9vw, 120px);
   padding: clamp(36px, 6vw, 76px) 0 22px;
-  background: var(--accent);
+  background: radial-gradient(ellipse at 95% 0%, #edf5eb74, transparent 74%) var(--accent);
   color: var(--ground);
 }
 
@@ -921,6 +927,7 @@ ul, ol {
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--ground);
+  border-radius: 4px;
   font: 600 0.8rem/1.2 var(--mono);
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -1056,5 +1063,9 @@ ul, ol {
   *, *::before, *::after {
     scroll-behavior: auto !important;
     transition: none !important;
+  }
+
+  .flagship-card:is(:hover, :focus-visible) {
+    transform: none;
   }
 }
