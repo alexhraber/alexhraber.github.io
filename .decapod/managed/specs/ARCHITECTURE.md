@@ -4,7 +4,7 @@
 Static GitHub Pages Jekyll site (`index.html`, `_includes/profile-portrait.html`, `assets/profile/site.css`) that compiles directly from the synced `README.md` via Liquid `include_relative` and deterministic marker splitting, requiring zero JavaScript and zero build plugins beyond stock GitHub Pages Jekyll.
 
 ## What This Project Is
-`alexhraber.github.io` is Alex H. Raber's personal website hosted on GitHub Pages. It transforms the structured HTML comment sections of `README.md` into an editorial dark-obsidian/ember web experience covering his flagship work (Decapod, Darkmatter, Bible Within Reach), open-source ecosystem, career ledger, selected research, toolkit, and contact links.
+`alexhraber.github.io` is Alex H. Raber's personal website hosted on GitHub Pages. It transforms the structured HTML comment sections of `README.md` into a dark green editorial site covering his flagship work (Decapod, Darkmatter, Bible Within Reach), open-source ecosystem, career ledger, selected research, toolkit, and contact links.
 
 Architectural principles:
 - **Zero-JS static delivery**: Pure semantic HTML and modern CSS (`grid`, `container-type`, custom properties) with no runtime scripts or trackers.
@@ -19,7 +19,7 @@ Architectural principles:
 ## Architecture Map
 - `index.html`: Jekyll/Liquid homepage template parsing `<!-- profile:* -->` sections from `README.md` into semantic sections (`header`, `main`, `.hero`, `.metrics-bar`, `#work`, `#opensource`, `#career`, `#research`, `#toolkit`, `footer#contact`).
 - `_includes/profile-portrait.html`: Extracts the framed ASCII portrait between `<!-- profile:portrait -->` and `<!-- /profile:portrait -->` and computes `--portrait-columns` and `--portrait-rows`.
-- `assets/profile/site.css`: Complete responsive stylesheet defining the dark-obsidian/ember theme, warm gold accent for Bible Within Reach, telemetry strip, flagship cards, open-source 2-column grid, career timeline with nested 2x2 client mandates grid, and mobile breakpoints (`1020px`, `960px`, `720px`).
+- `assets/profile/site.css`: Responsive stylesheet defining the dark green theme, yellow-green accent for Bible Within Reach, telemetry strip, flagship cards, open-source 2-column grid, career timeline with nested 2x2 client mandates grid, and mobile breakpoints (`1020px`, `960px`, `720px`).
 - `README.md`: Synced copy of `alexhraber/alexhraber` `README.md`.
 - `assets/alex-raber-resume.pdf`: Published résumé PDF served statically at `./assets/alex-raber-resume.pdf`.
 - `.github/workflows/profile-readme-pr.yml`: Opens or updates a pull request from `sync-profile-readme` into `master` whenever `alexhraber/alexhraber` pushes a README update.
@@ -32,7 +32,7 @@ Architectural principles:
 ## Strongest Existing Primitives
 - `_includes/profile-portrait.html`: Deterministic Liquid extraction of the framed ASCII portrait and dimension calculation.
 - `index.html`: Zero-JS Liquid marker parser with safe empty-array initialization and semantic HTML output.
-- `assets/profile/site.css`: Tokenized dark-obsidian/ember editorial CSS system with responsive grid breakpoints.
+- `assets/profile/site.css`: Dark green CSS palette and responsive grid breakpoints.
 
 ## Store Boundaries
 - **Upstream content store**: `alexhraber/alexhraber` `README.md` is authoritative for all profile text and links.
