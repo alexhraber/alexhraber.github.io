@@ -4,7 +4,7 @@
 `alexhraber.github.io` is Alex H. Raber's personal GitHub Pages site, built automatically by Jekyll directly from the synced `README.md` content source (`alexhraber/alexhraber`).
 
 It presents an editorial, zero-JavaScript web experience highlighting:
-- **Hero & Telemetry**: Display typography, positioning bio, direct links to Decapod Labs, Bible Within Reach, and the published résumé PDF, paired with the signature warm-ember ASCII portrait and 4-column track-record telemetry band.
+- **Hero & Telemetry**: Display typography, positioning bio, direct links to Decapod Labs, Bible Within Reach, and the published résumé PDF, paired with the green ASCII portrait and 4-column track-record telemetry band.
 - **Building Now (`#work`)**: Flagship cards for **Decapod**, **Darkmatter**, and the **Bible Within Reach** ministry (`biblewithinreach.app`).
 - **Open Source (`#opensource`)**: Architectural 2-column grid of active open-source projects (Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, Qwenputer for macOS).
 - **Career (`#career`)**: Chronological career ledger featuring Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager) with inset Embedded Enterprise Mandates (Coinbase, Zendesk, Metromile, AutoGrid), Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
@@ -14,7 +14,7 @@ It presents an editorial, zero-JavaScript web experience highlighting:
 | Area | In Scope | Proof Surface |
 |---|---|---|
 | Jekyll template (`index.html`) | Parse all `profile:*` markers from `README.md`, emit semantic HTML + OG/Twitter metadata + inline SVG favicon | Local Liquid verification + headless Chrome desktop/mobile screenshots |
-| Visual system (`assets/profile/site.css`) | Dark-terracotta/ember editorial design (`Barlow Condensed`, `DM Sans`, `IBM Plex Mono`), flagship cards, career ledger & inset client grid, responsive desktop/mobile layout | Desktop (1440px) & mobile (500px) visual review |
+| Visual system (`assets/profile/site.css`) | Dark green editorial design (`Barlow Condensed`, `DM Sans`, `IBM Plex Mono`), flagship cards, career ledger & inset client grid, responsive desktop/mobile layout | Desktop (1440px) & mobile (500px) visual review |
 | Synced content (`README.md`) | Exact mirror of `alexhraber/alexhraber` `README.md` | Diff parity check against `alexhraber` |
 
 ## Constraints
