@@ -21,7 +21,7 @@ Section conventions:
 -->
 
 <!-- profile:name=Alex H. Raber -->
-<!-- profile:roles=Founder · Staff Engineering Manager · AI / Cloud / Security Architect · Researcher -->
+<!-- profile:roles=Founder, Decapod Labs · Infrastructure & Security Engineer · Open-Source Researcher -->
 
 <pre>
   ┌─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -75,19 +75,20 @@ Section conventions:
   <a href="https://biblewithinreach.app"><strong>Bible Within Reach</strong></a> ·
   <a href="./assets/alex-raber-resume.pdf"><strong>Résumé (PDF)</strong></a> ·
   <a href="https://www.linkedin.com/in/alexhraber">LinkedIn</a> ·
-  <a href="https://x.com/raberhalex">X</a>
+  <a href="https://x.com/alexhraber">X</a>
 </p>
 
 <!-- profile:summary -->
 <p>
-  AI, cloud, and security architect with 20 years across multi-cloud platforms, DevOps/SRE, distributed systems, observability, and agentic engineering. I turn ambiguous technical mandates into governed infrastructure, resilient delivery systems, and operating models teams can trust. Today I am building the <strong>Decapod</strong> &amp; <strong>Darkmatter</strong> stack at <strong>Decapod Labs</strong>—bringing metacognitive governance and empirical observability to autonomous software engineering—alongside <strong>Bible Within Reach</strong>, an offline-first, ad-free Scripture listening and study ministry.
+  I build open-source infrastructure for governed autonomous intelligence. With 15+ years of professional software engineering and a background in naval communications, cloud architecture, security, distributed systems, and engineering leadership, I focus on systems that make ambitious work independently verifiable.
+  At <strong>Decapod Labs</strong>, I build <strong>Decapod</strong> for governed agent execution, <strong>Memoria</strong> for persistent, shared agent knowledge, and <strong>Darkmatter</strong> for understanding engineering outcomes. I also build <strong>Bible Within Reach</strong>, an offline-first Scripture listening and study ministry.
 </p>
 <!-- /profile:summary -->
 
 <!-- profile:metrics -->
 <ul>
-  <li><strong>20 yrs</strong> — <small>Cloud, security, SRE, distributed systems &amp; agentic engineering</small></li>
-  <li><strong>240+ ★ · 5K+</strong> — <small>Decapod GitHub stars and public open-source downloads</small></li>
+  <li><strong>15+ yrs</strong> — <small>Professional software, cloud, security, SRE &amp; distributed systems engineering</small></li>
+  <li><strong>300+ ★</strong> — <small>Combined GitHub stars across Decapod and Memoria</small></li>
   <li><strong>~4,000 repos</strong> — <small>Migrated off Travis CI ($300K under budget, $2.8M renewal avoided)</small></li>
   <li><strong>~$1.5M / yr</strong> — <small>Annualized Kubernetes savings identified; 30+ engineers mentored</small></li>
 </ul>
@@ -99,9 +100,10 @@ Section conventions:
 
 <!-- profile:flagship -->
 <ul>
-  <li data-tag="Decapod Labs · Open Source · 240+ ★"><a href="https://github.com/DecapodLabs/decapod"><strong>Decapod</strong></a> <code>Decapod Labs · Open Source · 240+ ★</code><br><small>Metacognition for AI agents. A daemonless, local-first, repo-native governance kernel (Rust / crates.io) that coding agents call on demand to align intent, enforce workspace custody, coordinate concurrent work, and emit commit-bound proof—over 5,000 downloads across Claude Code, Codex, Cursor, Amp, and Antigravity workflows.</small></li>
-  <li data-tag="Decapod Labs · Product · brew install decapodlabs/tap/darkmatter"><a href="https://github.com/DecapodLabs/darkmatter-releases"><strong>Darkmatter</strong></a> <code>Decapod Labs · Product · Empirical Project Management</code><br><small>Agentic outcome observability plane enabling empirical project management. A strictly read-only, single-binary local web application and Decapod Cloud console (The System Manifold) for inspecting accepted architecture, structural evolution, epistemic ramifications, and verified engineering outcomes—so humans can delegate to autonomous agents without surrendering architectural understanding.</small></li>
-  <li data-tag="Ministry · iOS &amp; Web · Offline-First"><a href="https://biblewithinreach.app"><strong>Bible Within Reach</strong></a> <code>Ministry · iOS &amp; Web · Zero Ads, Zero Accounts, Zero Telemetry</code><br><small>A Holy Bible listening, accessible navigation, and source-grounded study ministry built to bring Scripture within reach of every person regardless of reading ability. Ships six complete offline editions (KJV, ASV, WEB Protestant &amp; Catholic, BSB, YLT), embedded local narration, and modeless original-language exegesis across iPhone and installable web.</small></li>
+  <li data-tag="Decapod Labs · Rust · Open Source"><a href="https://github.com/DecapodLabs/decapod"><strong>Decapod</strong></a> <code>Decapod Labs · Rust · Open Source</code><br><small>A local-first, repository-native governance kernel for AI coding agents. Preserve originating intent, coordinate concurrent work, enforce execution boundaries, and require commit-bound evidence of completion—independent of model or harness.</small></li>
+  <li data-tag="Decapod Labs · Rust · Open Source"><a href="https://github.com/DecapodLabs/memoria"><strong>Memoria</strong></a> <code>Decapod Labs · Rust · Open Source</code><br><small>A Git-native temporal knowledge graph operated by agents. Persistent, shared knowledge across sessions and providers, with repository-owned history and provenance. Your agents are the librarians; you own the library.</small></li>
+  <li data-tag="Decapod Labs · Open Source · Cloud"><a href="https://github.com/DecapodLabs/darkmatter"><strong>Darkmatter</strong></a> <code>Decapod Labs · Open Source · Cloud</code><br><small>Visualize how AI agents change your software stack. Explore repository architecture in 3D, inspect evolution over time, and understand the evidence behind engineering outcomes. Open-source local application with a separate cloud offering.</small></li>
+  <li data-tag="Ministry · Offline-First"><a href="https://biblewithinreach.app"><strong>Bible Within Reach</strong></a> <code>Ministry · Offline-First</code><br><small>Scripture listening, accessible navigation, and source-grounded study for people of all reading abilities. Built around privacy, accessibility, and offline use.</small></li>
 </ul>
 <!-- /profile:flagship -->
 
@@ -111,14 +113,14 @@ Section conventions:
 
 <!-- profile:opensource -->
 <ul>
-  <li data-tag="Decapod Labs · Rust TUI"><a href="https://github.com/DecapodLabs/amnion"><strong>Amnion</strong></a> <code>Decapod Labs · Rust TUI</code><br><small>Human-facing terminal UI/UX for governed agent work—projects reconciled Pincher execution and Decapod proof evidence around governed intents rather than raw log streams.</small></li>
-  <li data-tag="Decapod Labs · Rust Runtime"><a href="https://github.com/DecapodLabs/pincher"><strong>Pincher</strong></a> <code>Decapod Labs · Rust Runtime</code><br><small>Rust-first governed agent execution engine enforcing Decapod custody, approvals, and authoritative validation on every inference and tool turn.</small></li>
-  <li data-tag="Decapod Labs · Rust Datastore"><a href="https://github.com/DecapodLabs/dactyl"><strong>Dactyl</strong></a> <code>Decapod Labs · Rust Datastore</code><br><small>Lightweight application-layer datastore exposing one atomic Rust contract across local SQLite, Vercel Neon, and opt-in Supabase backends.</small></li>
-  <li data-tag="eBPF / AI Security · 80+ ★"><a href="https://github.com/alexhraber/flowhawk"><strong>Flowhawk</strong></a> <code>eBPF / AI Security · 80+ ★</code><br><small>Real-time eBPF-powered network security monitor with AI-driven threat detection surfacing port scans, DDoS, botnets, and anomalies at 100Gbps+ (~150M packets/sec).</small></li>
-  <li data-tag="AI Runtime / Buildkite"><a href="https://alexhraber.github.io/kait/"><strong>Kait</strong></a> <code>AI Runtime · Buildkite</code><br><small>Open-source AI runtime for Buildkite turning any GPU, cluster, or compute environment into a production platform for training, evaluation, inference, and agent workloads.</small></li>
-  <li data-tag="ML Research · 16+ ★"><a href="https://github.com/alexhraber/tensors-to-consciousness"><strong>Tensors to Consciousness</strong></a> <code>ML Foundations · 16+ ★</code><br><small>Research repository exploring tensors, graph structure, neural signaling, and the mathematical foundations of machine learning intuition.</small></li>
-  <li data-tag="Buildkite TUI · Rust"><a href="https://github.com/alexhraber/builddeck"><strong>Builddeck</strong></a> <code>Buildkite TUI · Rust</code><br><small>Interactive, live-updating Buildkite terminal flight deck for monitoring pipelines, builds, jobs, and artifacts directly from the terminal.</small></li>
-  <li data-tag="Decapod Labs · Apple Silicon"><a href="https://github.com/DecapodLabs/qwenputer-macos"><strong>Qwenputer for macOS</strong></a> <code>Decapod Labs · Apple Silicon MPS</code><br><small>Validated native Apple Silicon MPS terminal setup and correctness checks for running the RISC-V computer compiled inside Qwen3.5-4B weights.</small></li>
+  <li data-tag="Decapod Labs · Rust TUI"><a href="https://github.com/DecapodLabs/amnion"><strong>Amnion</strong></a> <code>Decapod Labs · Rust TUI</code><br><small>Terminal interface for governed agent work, organizing Pincher execution and Decapod proof evidence around explicit intents rather than raw log streams.</small></li>
+  <li data-tag="Decapod Labs · Rust Runtime"><a href="https://github.com/DecapodLabs/pincher"><strong>Pincher</strong></a> <code>Decapod Labs · Rust Runtime</code><br><small>Rust-first governed agent execution engine enforcing Decapod custody, approvals, and validation across inference and tool turns.</small></li>
+  <li data-tag="Decapod Labs · Rust Datastore"><a href="https://github.com/DecapodLabs/dactyl"><strong>Dactyl</strong></a> <code>Decapod Labs · Rust Datastore</code><br><small>Application-layer datastore exposing one atomic Rust contract across local SQLite, Vercel Neon, and opt-in Supabase backends.</small></li>
+  <li data-tag="eBPF · AI Security · 80+ ★"><a href="https://github.com/alexhraber/flowhawk"><strong>Flowhawk</strong></a> <code>eBPF · AI Security · 80+ ★</code><br><small>Open-source eBPF and XDP network security monitor with kernel-space packet inspection and anomaly detection for port scans, DDoS patterns, and suspicious traffic.</small></li>
+  <li data-tag="AI Runtime · Buildkite"><a href="https://alexhraber.github.io/kait/"><strong>Kait</strong></a> <code>AI Runtime · Buildkite</code><br><small>Open-source AI runtime for Buildkite turning GPU and compute infrastructure into reproducible pipelines for training, evaluation, inference, and agent workloads.</small></li>
+  <li data-tag="ML Foundations · 16+ ★"><a href="https://github.com/alexhraber/tensors-to-consciousness"><strong>Tensors to Consciousness</strong></a> <code>ML Foundations · 16+ ★</code><br><small>Research repository exploring tensors, graph structure, neural signaling, and the mathematical foundations of machine learning intuition.</small></li>
+  <li data-tag="Buildkite TUI · Rust"><a href="https://github.com/alexhraber/builddeck"><strong>Builddeck</strong></a> <code>Buildkite TUI · Rust</code><br><small>Live-updating Buildkite terminal dashboard for inspecting pipelines, builds, jobs, and artifacts directly from the terminal.</small></li>
+  <li data-tag="Decapod Labs · Apple Silicon MPS"><a href="https://github.com/DecapodLabs/qwenputer-macos"><strong>Qwenputer for macOS</strong></a> <code>Decapod Labs · Apple Silicon MPS</code><br><small>Reproducible Apple Silicon MPS terminal setup and correctness checks for running the RISC-V computer compiled inside Qwen3.5-4B weights.</small></li>
 </ul>
 <!-- /profile:opensource -->
 
@@ -203,11 +205,12 @@ Section conventions:
   <a href="https://biblewithinreach.app">Bible Within Reach</a> ·
   <a href="https://github.com/alexhraber">GitHub</a> ·
   <a href="https://www.linkedin.com/in/alexhraber">LinkedIn</a> ·
-  <a href="https://x.com/raberhalex">X</a> ·
+  <a href="https://x.com/alexhraber">X</a> ·
   <a href="mailto:alexhraber@gmail.com">Email</a> ·
-  <a href="https://github.com/sponsors/alexhraber">GitHub Sponsors</a>
+  <a href="https://github.com/sponsors/alexhraber">Sponsor Alex</a> ·
+  <a href="https://github.com/sponsors/DecapodLabs">Sponsor Decapod Labs</a>
 </p>
 <p align="center">
-  <a href="https://ko-fi.com/decapodlabs"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Ko‑fi Decapod Labs" /></a>
+  <a href="https://ko-fi.com/decapodlabs"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support Decapod Labs on Ko-fi" /></a>
 </p>
 <!-- /profile:contact -->
