@@ -88,7 +88,7 @@ Section conventions:
 <!-- profile:metrics -->
 <ul>
   <li><strong>15+ yrs</strong> — <small>Professional software, cloud, security, SRE &amp; distributed systems engineering</small></li>
-  <li><strong>300+ ★</strong> — <small>Combined GitHub stars across Decapod and Memoria</small></li>
+  <li><strong>400+ ★</strong> — <small>Combined GitHub stars across Decapod, Flowhawk, Memoria &amp; open-source repos</small></li>
   <li><strong>~4,000 repos</strong> — <small>Migrated off Travis CI ($300K under budget, $2.8M renewal avoided)</small></li>
   <li><strong>~$1.5M / yr</strong> — <small>Annualized Kubernetes savings identified; 30+ engineers mentored</small></li>
 </ul>
