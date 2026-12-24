@@ -31,3 +31,6 @@
 !.decapod/governance/
 !.decapod/governance/*.json
 !.decapod/managed/.manifest.json
+.decapod/memoria/.local
+.decapod/memoria/.local/*
+.decapod/memoria/*.lock

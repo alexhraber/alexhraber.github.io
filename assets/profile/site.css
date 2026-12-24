@@ -149,6 +149,7 @@ ul, ol {
 
 .hero-copy {
   grid-column: 1 / -1;
+  min-width: 0;
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -254,6 +255,7 @@ ul, ol {
   --portrait-highlight: #def9e4;
   --portrait-lowlight: #53bf7a;
   position: relative;
+  min-width: 0;
   isolation: isolate;
   container-type: size;
   overflow: hidden;
@@ -508,12 +510,13 @@ ul, ol {
 
 .flagship-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
 .flagship-item {
   display: flex;
+  min-width: 0;
 }
 
 .flagship-card {

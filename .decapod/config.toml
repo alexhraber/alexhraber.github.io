@@ -44,7 +44,7 @@ description = "Verify index.html Jekyll structure, CSS/PDF assets, and README ma
 required = true
 
 [proof.repository_contract]
-reviewed_commands_digest = "sha256:7acab278bed6323e3e3421c27bc1acccce70f440bf240cdfb7b0d206d731abd3"
+reviewed_commands_digest = "sha256:6650d37623d15ca6d52f7a4e14698831ebb21c9bf16ba2c51e99c350d4522605"
 
 [proof.repository_contract.executions.site-static]
 directory = "."
@@ -55,6 +55,10 @@ timeout_seconds = 60
 
 [proof.repository_contract.executions.site-static.toolchain_files]
 python3 = "/usr/bin/python3"
+
+[[proof.repository_contract.source_coverage]]
+source = ".github/workflows/decapod-validate.yml"
+commands = ["site-static"]
 
 [[proof.repository_contract.source_coverage]]
 source = ".github/workflows/profile-readme-pr.yml"
