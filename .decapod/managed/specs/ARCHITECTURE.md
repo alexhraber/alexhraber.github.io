@@ -4,7 +4,7 @@
 GitHub Pages Jekyll site that compiles directly from the synced `README.md` via Liquid `include_relative` and deterministic marker splitting. Stock Jekyll builds the site, and HTML and CSS render all default content.
 
 ## What This Project Is
-`alexhraber.github.io` is Alex H. Raber's personal website hosted on GitHub Pages. It transforms the structured HTML comment sections of `README.md` into a dark green editorial site covering his flagship work (Decapod, Darkmatter, Bible Within Reach), open-source ecosystem, career ledger, selected research, toolkit, and contact links.
+`alexhraber.github.io` is Alex H. Raber's personal website hosted on GitHub Pages. It transforms the structured HTML comment sections of `README.md` into a dark green editorial site covering his flagship work (Decapod, Memoria, Darkmatter, Bible Within Reach in a symmetric 2×2 grid), open-source ecosystem, verified `400+ ★` / `15+ yrs` metrics, career ledger, selected research, toolkit, and contact/sponsorship links.
 
 Architectural principles:
 - **Progressive enhancement**: Semantic HTML and CSS render the page and ASCII artwork. A dependency-free browser module adds the optional hover animation.
@@ -87,7 +87,8 @@ flowchart LR
 | ADR | Title | Status | Rationale | Date |
 |---|---|---|---|---|
 | ADR-001 | Render Pages homepage from synced README markers via stock Jekyll Liquid | Accepted | Zero build chain, zero JS, single content source | 2026-11-20 |
-| ADR-002 | Add Building Now, Open Source, Telemetry, and Career Ledger sections | Accepted | Elevates Decapod/Darkmatter, Bible Within Reach, and career timeline in the existing dark-ember editorial system | 2026-12-08 |
+| ADR-002 | Add Building Now, Open Source, Telemetry, and Career Ledger sections | Accepted | Elevates Decapod, Memoria, Darkmatter, Bible Within Reach, and career timeline in the dark green editorial system | 2026-12-08 |
+| ADR-003 | Align flagship grid to symmetric 2×2 for 4 flagship entries, fix `@alexhraber` Twitter creator metadata, and bind `decapod-validate.yml` coverage | Accepted | Matches canonical 4-card `profile:flagship` set from `alexhraber/alexhraber#6`, eliminates stale `@raberhalex` meta tag, enforces `min-width: 0` grid containment, and brings repository entrypoints to Decapod `0.200.0` | 2026-12-23 |
 
 ## Deployment Topology
 - **Hosting**: GitHub Pages serving static build output from `master` at `https://alexhraber.github.io/`.
@@ -114,7 +115,7 @@ flowchart LR
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf`
-- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Repository signal fingerprint: `5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (3 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

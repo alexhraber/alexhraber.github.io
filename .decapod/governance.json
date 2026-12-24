@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "b98c9a65b5997b4bd5cd0686a21a73f63a6809b8",
+    "accepted_commit": "df998cbe0235ac7fb1ed6b57f94242f94a54322f",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -22,64 +22,35 @@
     }
   },
   "change": {
-    "id": "change_01M9C509X1ATCREBB580NCH55X",
-    "base_commit": "b98c9a65b5997b4bd5cd0686a21a73f63a6809b8",
+    "id": "change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+    "base_commit": "df998cbe0235ac7fb1ed6b57f94242f94a54322f",
     "target_base": "origin/master"
   },
   "claims": {
-    "claim-pages-contract": {
-      "statement": "index.html and assets/profile/site.css render all synced README.md profile:* sections cleanly across desktop and mobile without runtime JavaScript",
-      "falsifier": "python3 scripts/check_site.py exits non-zero or desktop/mobile renders fail visual layout verification",
+    "claim-site-sync-400-2x2": {
+      "statement": "alexhraber.github.io mirrors alexhraber/alexhraber@71cecb7 verbatim with 400+ ★, symmetric 2x2 flagship grid, @alexhraber twitter:creator, and passes decapod validate",
+      "falsifier": "scripts/check_site.py, README parity check, or decapod validate fails",
       "status": "supported",
       "proof_refs": [
-        "scripts/check_site.py"
+        "site-parity-and-meta",
+        "site-static"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "ckpt-pages-revamp",
-      "summary": "Upgrade alexhraber.github.io Jekyll template, styles, synced README, and living specs",
-      "input_digest": "sha256:d1550ec4ab84f1dc69d2ee2168e0a5810a8c23efd305d59c7e3b9d376a6bf377"
+      "id": "chk-site-sync-400-2x2",
+      "summary": "Sync 400+ ★ README from alexhraber@71cecb7, align 2x2 flagship grid, fix @alexhraber metadata, and align Decapod 0.200.0",
+      "input_digest": "sha256:34c24210d02009b1945074b64acbc6ac254413965679a57550d7ebee7af72adc"
     },
     {
-      "id": "ckpt-pages-validated",
-      "summary": "Refresh v0.182.1 entrypoints, .gitignore whitelist, approved plan, and complete living specs",
-      "input_digest": "sha256:e68b79a1bffa10bb7668d2e3f55d3acc69c8021d6b3dd660d10452e1472a8eb0"
-    },
-    {
-      "id": "ckpt-pages-final",
-      "summary": "Complete ARCHITECTURE.md section groups and remove init .bak files",
-      "input_digest": "sha256:cc49b9681437327d99f8bc7c322aefd9eb80c3a2a51d545d9c5d15468b53f8af"
-    },
-    {
-      "id": "ckpt-pages-green",
-      "summary": "Complete ARCHITECTURE.md scaffold section groups",
-      "input_digest": "sha256:9c3fe746c05c210b9dac3c6effd5090615b93ce4e04d9541cb1c4d8a9f16b7de"
-    },
-    {
-      "id": "ckpt-pages-proof",
-      "summary": "Add static site verification script, proof profile contract, and falsifiable claim",
-      "input_digest": "sha256:3fc954377b7068e9b94e0ca634f8901ec140afdd8011b17f5c6b4a0cda1a9fe3"
-    },
-    {
-      "id": "ckpt-pages-reviews",
-      "summary": "Bind checkpoint to reviewed living specs and static site proof contract",
-      "input_digest": "sha256:51fbdcdf8073923bbb35cdceea3b019e45bb9f790301e77a3cdd3deadd6b3575"
-    },
-    {
-      "id": "ckpt-pages-complete",
-      "summary": "Upgrade alexhraber.github.io Jekyll template, CSS, synced README, living specs, v0.182.1 entrypoints, and static proof contract",
-      "input_digest": "sha256:51fbdcdf8073923bbb35cdceea3b019e45bb9f790301e77a3cdd3deadd6b3575"
-    },
-    {
-      "id": "ckpt-pages-ready",
-      "summary": "Upgrade alexhraber.github.io Jekyll template, CSS, synced README, living specs, v0.182.1 entrypoints, and verified static proof contract",
-      "input_digest": "sha256:af4cbda230ab38761883c0683e77255be134cb2b180571c5f1b3ae3293b38d71"
+      "id": "chk-site-sync-rebased",
+      "summary": "Rebase 2x2 flagship grid, @alexhraber metadata, and Decapod 0.200.0 governance onto merged PR #7 (2334f05afc5b)",
+      "input_digest": "sha256:606cf8c19315e269d756e92195f1429130c1a842160133e61f1231733d92485e"
     }
   ],
   "intents": {
-    "intent:change_01M9C509X1ATCREBB580NCH55X": {
+    "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -89,14 +60,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+      "id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
-      "refined_intent": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "raw_intent": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
+      "refined_intent": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -109,7 +80,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "intent": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -119,62 +90,58 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Updated Jekyll architecture map, static rendering flow, CSS responsive architecture, and ADRs",
-          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
-          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
-          "spec_material_hash": "7ad6ec9586026ab2200dd6a3173f7e7ec56aae736c12642a061bc4bb242a83f0"
+          "reason": "Re-verified after rebasing onto merged PR #7 (2334f05afc5b); symmetric 2x2 flagship grid, @alexhraber twitter:creator, and decapod-validate.yml coverage intact",
+          "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
+          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
+          "spec_material_hash": "4c574377bf7bcee7c7a95f7868caa2d18fbfc1106ae219bb1bb1eef34436cced"
         },
         {
-          "disposition": "updated",
+          "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "Updated Liquid parser contract, outbound font/link dependencies, data ownership, and failure semantics to match index.html and scripts/check_site.py",
-          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
-          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "reason": "All 12 profile:* Liquid markers verified intact after PR #7 rebase",
+          "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
+          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
           "spec_material_hash": "1c1e5160a52361ca62f7fa4c71f929fb9a52e54a1c85cbbfe59f1c46971e2968"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "GitHub Pages builds from master and profile-readme-pr.yml remains unchanged; rollback is standard git revert",
-          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
-          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "reason": "GitHub Pages deploy workflow unchanged",
+          "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
+          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
           "spec_material_hash": "1c6e2a2585e800487d904f8b18bbed1fd606fd050981cd703e847431f49bdab7"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Zero-JavaScript static Jekyll HTML/CSS site with no secrets, accounts, or telemetry",
-          "reviewed_code_fingerprint": "3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf",
-          "reviewed_diff_fingerprint": "512ef4026d9f8e01bae48886da459fc043dd0223b7fc6bc49db97db4d69fe955",
+          "reason": "Static Jekyll build with zero runtime dependencies unchanged",
+          "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
+          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
           "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Upgrade alexhraber.github.io layout and parser to showcase Darkmatter/Decapod, Bible Within Reach, open-source work, and career",
+      "title": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
       "todo_ids": [
-        "code_01m9c4z0zxt183em"
+        "docs_01majrw8w1ba4qmd"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1796778957Z"
+      "updated_at": "1798074504Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:b8d52e113bf6cdcc1f12ca45ae1a0faf169112143e204ec0f8b8ce176536361e",
+      "artifact_hash": "sha256:5d5c493f81d528f580c108e02f6580805f4af381045d12f06a50adb776386790",
       "checks": [
         {
-          "name": "desktop-1440-render",
+          "name": "site-parity-and-meta",
           "status": "passed"
         },
         {
-          "name": "liquid-marker-parse",
-          "status": "passed"
-        },
-        {
-          "name": "mobile-500-render",
+          "name": "site-static",
           "status": "passed"
         }
       ],
@@ -183,20 +150,20 @@
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01M9C50A2JCJN52CEZA7YFY7NS",
+            "detail": "trajectory:branch_01MAJS6V0DT700V1EGZS1DMHJC",
             "event_id": "event:4",
-            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -205,32 +172,24 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01M9C50A2JCJN52CEZA7YFY7NS": {
+          "branch_01MAJS6V0DT700V1EGZS1DMHJC": {
             "evidence_only": true,
-            "id": "branch_01M9C50A2JCJN52CEZA7YFY7NS",
-            "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
+            "id": "branch_01MAJS6V0DT700V1EGZS1DMHJC",
+            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
             "steps": [
               {
                 "action": "trajectory.record",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "index.html",
-                  "assets/profile/site.css",
-                  "_includes/profile-portrait.html",
                   "README.md",
                   "index.html",
                   "assets/profile/site.css",
-                  "README.md",
-                  ".decapod/config.toml",
-                  ".decapod/managed/specs/INTENT.md",
-                  ".decapod/managed/specs/ARCHITECTURE.md",
-                  ".decapod/managed/specs/INTERFACES.md",
-                  "Rendered index.html from synced README.md and verified desktop (1440px) and mobile (500px) screenshots in headless Chrome"
+                  "scripts/check_site.py",
+                  "Synced exact canonical README.md from alexhraber/alexhraber@71cecb7 (400+ ★ verified across 448 public non-fork stars), switched 4-card .flagship-grid to symmetric 2x2 on desktop, added min-width:0 containment, corrected twitter:creator to @alexhraber, added decapod-validate.yml coverage, and aligned Decapod 0.200.0 entrypoints"
                 ],
                 "proof_refs": [
-                  "liquid-marker-parse",
-                  "desktop-1440-render",
-                  "mobile-500-render"
+                  "site-static",
+                  "site-parity-and-meta"
                 ],
                 "scope": [
                   "root"
@@ -245,34 +204,26 @@
       "declared_commands": [],
       "destination": "pull request",
       "evidence": [
-        "Rendered index.html from synced README.md and verified desktop (1440px) and mobile (500px) screenshots in headless Chrome"
+        "Synced exact canonical README.md from alexhraber/alexhraber@71cecb7 (400+ ★ verified across 448 public non-fork stars), switched 4-card .flagship-grid to symmetric 2x2 on desktop, added min-width:0 containment, corrected twitter:creator to @alexhraber, added decapod-validate.yml coverage, and aligned Decapod 0.200.0 entrypoints"
       ],
       "inspected_files": [
         "README.md",
-        "_includes/profile-portrait.html",
         "assets/profile/site.css",
-        "index.html"
+        "index.html",
+        "scripts/check_site.py"
       ],
-      "intent_id": "intent:change_01M9C509X1ATCREBB580NCH55X",
-      "modified_files": [
-        ".decapod/config.toml",
-        ".decapod/managed/specs/ARCHITECTURE.md",
-        ".decapod/managed/specs/INTENT.md",
-        ".decapod/managed/specs/INTERFACES.md",
-        "README.md",
-        "assets/profile/site.css",
-        "index.html"
-      ],
+      "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+      "modified_files": [],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01M9C50A2JCJN52CEZA7YFY7NS",
+      "run_id": "branch_01MAJS6V0DT700V1EGZS1DMHJC",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "code_01m9c4z0zxt183em",
+      "task_id": "docs_01majrw8w1ba4qmd",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

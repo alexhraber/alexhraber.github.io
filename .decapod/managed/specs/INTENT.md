@@ -5,7 +5,7 @@
 
 It presents a static editorial site with an optional ASCII hover effect, highlighting:
 - **Hero & Telemetry**: Display typography, positioning bio, direct links to Decapod Labs, Bible Within Reach, and the published résumé PDF, paired with the green ASCII portrait and 4-column track-record telemetry band.
-- **Building Now (`#work`)**: Flagship cards for **Decapod**, **Darkmatter**, and the **Bible Within Reach** ministry (`biblewithinreach.app`).
+- **Building Now (`#work`)**: Symmetric 2×2 desktop grid of flagship cards for **Decapod**, **Memoria**, **Darkmatter**, and the **Bible Within Reach** ministry (`biblewithinreach.app`), collapsing cleanly to 1 column on narrow viewports with defensive `min-width: 0` grid containment and corrected `@alexhraber` Twitter/X card metadata.
 - **Open Source (`#opensource`)**: Architectural 2-column grid of active open-source projects (Amnion, Pincher, Dactyl, Flowhawk, Kait, Tensors to Consciousness, Builddeck, Qwenputer for macOS).
 - **Career (`#career`)**: Chronological career ledger featuring Buildkite (Founding FDE), EverOps (Forward Deployed Staff Engineering Manager) with inset Embedded Enterprise Mandates (Coinbase, Zendesk, Metromile, AutoGrid), Sock Finance (Backend Architect), Fonality (DevOps Engineer), and U.S. Navy (IT Communications Watch Officer, USS Curtis Wilbur).
 - **Selected Research (`#research`)**, **Toolkit (`#toolkit`)**, and **Contact Footer (`#contact`)**.
@@ -47,7 +47,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Contract Snapshot
 
-- Tracked significant codebase files: 6 across `.github/` (2), `README.md/` (1), `assets/` (2), `scripts/` (1)
+- Tracked significant codebase files: 7 across `.github/` (2), `README.md/` (1), `assets/` (3), `scripts/` (1)
 - Core modules: 0 | Workflows: 2 | Integration targets: 0
 <!-- decapod:codebase-contract:end -->
 
@@ -55,7 +55,7 @@ These declarations select authoring and proof obligations; they do not attest im
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `3d3082732116b60274c4997ecbed9bc18d1870c9f0691a41fdc245db19ce90cf`
-- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (2 files), `scripts/` (1 files)
+- Repository signal fingerprint: `5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34`
+- Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (3 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
