@@ -19,7 +19,7 @@ These files are the project-local contract for humans and agents.
 - [SECURITY.md](./SECURITY.md): threat model, trust boundaries, auth/authz, and supply-chain posture.
 
 ## Canonical `.decapod/` Layout
-- `.decapod/data/`: canonical control-plane state (SQLite + ledgers).
+- `.decapod/data/`: host-local Plane 4 witness custody (`witnesses.db`), runtime locks, traces, and verified pre-v1 backup (`decapod.db.pre-v1-backup`); Planes 2 & 3 operational state live in the private sibling Memoria Git sidecar (`alexhraber/alexhraber.github.io.decapod`, configured in `.decapod/config.toml`).
 - `.decapod/managed/Dockerfile.decapod`: Decapod's project-specific execution image; Decapod runs inside it and may add project build dependencies such as Go, Python, or system packages. Glibc is the default; `--image-profile alpine` selects the GHCR `-alpine`-tagged musl image.
 - `.decapod/managed/specs/`: **Living project specs** for humans and agents.
 - `Dockerfile` at the project root remains the product application's container image and is the artifact users package and deploy.
@@ -56,7 +56,7 @@ These files are the project-local contract for humans and agents.
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34`
+- Repository signal fingerprint: `43e87af9211eaeb35b6ddbc63fcaf205325e707d3cb33543d5c3deede60cc9cc`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (3 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

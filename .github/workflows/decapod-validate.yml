@@ -11,21 +11,102 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Rust
-        uses: dtolnay/rust-toolchain@stable
-      - name: Cache Decapod
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Resolve declared Decapod release
+        id: decapod_version
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f AGENTS.md ]; then
+            echo "::error::INCOMPATIBLE_CONTROLLER_CONTRACT: AGENTS.md is missing its decapod-release pin."
+            exit 1
+          fi
+          version="$(sed -n 's/^<!-- decapod-release: \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\) -->$/\1/p' AGENTS.md | head -n 1)"
+          if [ -z "${version}" ]; then
+            echo "::error::INCOMPATIBLE_CONTROLLER_CONTRACT: unable to parse exact decapod-release semver from AGENTS.md."
+            exit 1
+          fi
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "Resolved exact Decapod controller version: ${version}"
+      - name: Cache exact Decapod release binary
+        id: cache_decapod_tools
         uses: actions/cache@v4
         with:
-          path: ~/.cargo/bin/decapod
-          key: ${{ runner.os }}-decapod-${{ hashFiles('Cargo.toml', 'Cargo.lock') }}
-      - name: Install Decapod
+          path: ~/.local/share/decapod-ci/${{ steps.decapod_version.outputs.version }}/decapod
+          key: ${{ runner.os }}-decapod-release-v2-${{ steps.decapod_version.outputs.version }}
+      - name: Install exact integrity-verified Decapod release
+        if: steps.cache_decapod_tools.outputs.cache-hit != 'true'
+        env:
+          DECAPOD_VERSION: ${{ steps.decapod_version.outputs.version }}
+        shell: bash
         run: |
-          if ! command -v decapod &> /dev/null; then
-            cargo install decapod
+          set -euo pipefail
+          target="x86_64-unknown-linux-gnu"
+          archive="decapod-${target}.tar.xz"
+          base_url="https://github.com/DecapodLabs/decapod/releases/download/v${DECAPOD_VERSION}"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-all-errors \
+            "${base_url}/${archive}" -o "${tmp}/${archive}"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --retry-all-errors \
+            "${base_url}/${archive}.sha256" -o "${tmp}/${archive}.sha256"
+          (cd "${tmp}" && sha256sum --check --status "${archive}.sha256")
+          tar -xJf "${tmp}/${archive}" -C "${tmp}"
+          install -d "${HOME}/.local/share/decapod-ci/${DECAPOD_VERSION}"
+          install -m 0755 "${tmp}/decapod-${target}/decapod" \
+            "${HOME}/.local/share/decapod-ci/${DECAPOD_VERSION}/decapod"
+      - name: Verify installed Decapod controller version
+        env:
+          DECAPOD_VERSION: ${{ steps.decapod_version.outputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin_dir="${HOME}/.local/share/decapod-ci/${DECAPOD_VERSION}"
+          echo "${bin_dir}" >> "$GITHUB_PATH"
+          observed="$("${bin_dir}/decapod" system version | sed -n 's/^Decapod version: \([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p' | head -n 1)"
+          if [ "${observed}" != "${DECAPOD_VERSION}" ]; then
+            echo "::error::INCOMPATIBLE_CONTROLLER_CONTRACT: expected Decapod ${DECAPOD_VERSION}, observed ${observed:-unknown} (stale cache or mismatched binary)."
+            exit 1
           fi
+          echo "Verified Decapod controller ${observed}"
       - name: Decapod Validate
         env:
+          # Bind validation to the immutable provider range. Never substitute
+          # branch names, HEAD^, or a PR merge checkout for the event's head.
+          CHANGE_EVENT: ${{ github.event_name }}
+          CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          CHANGE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          DECAPOD_VALIDATE_REQUIRE_CHANGE_CONTEXT: 1
           DECAPOD_VALIDATE_SKIP_GIT_GATES: 1
+          # Post-merge: tree-local binary fingerprints lag the last published pin.
+          # PRs still enforce release-bound pins + drift.
+          DECAPOD_VALIDATE_SKIP_FINGERPRINT_GATES: ${{ github.event_name == 'push' && '1' || '' }}
         run: |
-          decapod init --proof --force
-          decapod validate
+          if [ ! -d .decapod ]; then
+            decapod init --proof
+          fi
+          decapod validate --refresh-specs
+      - name: Ensure no spec or entrypoint drift
+        if: github.event_name == 'pull_request'
+        # validate rewrites generated_at every run; that is not semantic drift.
+        # Normalize it to HEAD before the exit-code check so only real content,
+        # entrypoint, Dockerfile, or manifest hash drift fails CI.
+        run: |
+          set -euo pipefail
+          MANIFEST=".decapod/managed/.manifest.json"
+          if [ ! -f "${MANIFEST}" ] && [ -f ".decapod/managed/specs/.manifest.json" ]; then
+            MANIFEST=".decapod/managed/specs/.manifest.json"
+          fi
+          if git cat-file -e "HEAD:${MANIFEST}" 2>/dev/null && [ -f "${MANIFEST}" ]; then
+            OLD=$(git show "HEAD:${MANIFEST}" | sed -n 's/.*"generated_at": "\([^"]*\)".*/\1/p' | head -1)
+            if [ -n "${OLD}" ]; then
+              sed -i "s/\"generated_at\": \"[^\"]*\"/\"generated_at\": \"${OLD}\"/" "${MANIFEST}"
+            fi
+          fi
+          if ! git diff --exit-code -- . ':!.decapod/governance.json'; then
+            echo "::error::Release-bound or living-spec drift after validate --refresh-specs."
+            echo "Commit regenerated entrypoints and .decapod/managed/specs from the evaluating binary."
+            exit 1
+          fi

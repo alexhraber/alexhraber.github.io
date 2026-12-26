@@ -36,8 +36,9 @@ Architectural principles:
 - `assets/profile/site.css`: Dark green CSS palette and responsive grid breakpoints.
 
 ## Store Boundaries
-- **Upstream content store**: `alexhraber/alexhraber` `README.md` is authoritative for all profile text and links.
-- **Presentation store**: `alexhraber/alexhraber.github.io` `master` owns `index.html`, `_includes/profile-portrait.html`, and the client assets in `assets/profile/`.
+- **Plane 1 — Upstream content & presentation Git repos (`master`)**: `alexhraber/alexhraber` `README.md` is authoritative for all profile text and links; `alexhraber/alexhraber.github.io` `master` owns `index.html`, `_includes/profile-portrait.html`, client assets in `assets/profile/`, `.decapod/config.toml`, `.decapod/governance.json`, and signed living specs (`.decapod/managed/specs/*.md`).
+- **Planes 2 & 3 — Private Memoria Git sidecar (`alexhraber/alexhraber.github.io.decapod`)**: Bare sibling Git repository (`[repo].backend = "local"`, `[state] backend = "sidecar"`, `suffix = ".decapod"`, `private_only = true`) holding orchestration tasks, leases (`refs/decapod/leases/*`), knowledge, and migrated SQLite export refs (`refs/decapod/migration/sqlite-export/*`). Operational state commits never pollute `alexhraber.github.io`.
+- **Plane 4 — Host-local witness custody**: `.decapod/data/witnesses.db` retains host-local execution nonces/witnesses outside Git; legacy `.decapod/data/decapod.db` has been retired and replaced by `.decapod/data/decapod.db.pre-v1-backup` (verified SHA-256 intact).
 
 ## Happy Path Sequence
 ```text
@@ -89,6 +90,7 @@ flowchart LR
 | ADR-001 | Render Pages homepage from synced README markers via stock Jekyll Liquid | Accepted | Zero build chain, zero JS, single content source | 2026-11-20 |
 | ADR-002 | Add Building Now, Open Source, Telemetry, and Career Ledger sections | Accepted | Elevates Decapod, Memoria, Darkmatter, Bible Within Reach, and career timeline in the dark green editorial system | 2026-12-08 |
 | ADR-003 | Align flagship grid to symmetric 2×2 for 4 flagship entries, fix `@alexhraber` Twitter creator metadata, and bind `decapod-validate.yml` coverage | Accepted | Matches canonical 4-card `profile:flagship` set from `alexhraber/alexhraber#6`, eliminates stale `@raberhalex` meta tag, enforces `min-width: 0` grid containment, and brings repository entrypoints to Decapod `0.200.0` | 2026-12-23 |
+| ADR-004 | Cut over Decapod control-plane state from legacy SQLite `decapod.db` to private Memoria Git sidecar (`alexhraber/alexhraber.github.io.decapod`) | Accepted | Executed `decapod 0.204.0` lift-and-shift ETL migration (`Closes #9`): migrated 36 tables (4,926 source rows -> 1,008 exported rows; 3,918 ephemeral broker-read rows / ~1,675,259 bytes reclaimed; 8 active + 1 archived tasks) from `2,846,720`-byte `decapod.db` (`sha256:806260e2c6de89105ba526e6ef39def74761b7e53954c146a7ba778792fb524b`) into bare sidecar (`170,785` bytes live, 38 `refs/decapod/*` refs pushed to private `alexhraber/alexhraber.github.io.decapod`), verified with zero row/SHA-256 mismatches and intact pre-v1 backup | 2026-12-26 |
 
 ## Deployment Topology
 - **Hosting**: GitHub Pages serving static build output from `master` at `https://alexhraber.github.io/`.
@@ -115,7 +117,7 @@ flowchart LR
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34`
+- Repository signal fingerprint: `43e87af9211eaeb35b6ddbc63fcaf205325e707d3cb33543d5c3deede60cc9cc`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (3 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->
