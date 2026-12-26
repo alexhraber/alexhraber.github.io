@@ -1,81 +1,68 @@
 # Operations
 
 ## Operational Readiness Checklist
-- [ ] On-call ownership defined.
-- [ ] SLOs and alert thresholds defined.
-- [ ] Dashboards for latency/errors/throughput are live.
-- [ ] Runbooks linked for all Sev1/Sev2 alerts.
-- [ ] Rollback plan validated.
-- [ ] Capacity guardrails documented.
+- [x] Repository owner defined (`alexhraber`).
+- [x] Static Jekyll template, CSS/PDF assets, and README marker parsing verified on every PR (`scripts/check_site.py` via `[proof.commands]`).
+- [x] Inbound profile README sync PR workflow serialized with GitHub Actions concurrency lock (`.github/workflows/profile-readme-pr.yml`).
+- [x] Decapod control-plane state migrated from legacy SQLite `decapod.db` to private Memoria Git sidecar (`alexhraber/alexhraber.github.io.decapod`) using `decapod 0.204.0`.
+- [x] Rollback backup retained locally with verified SHA-256 parity (`.decapod/data/decapod.db.pre-v1-backup`).
+- [x] Root checkout isolation maintained (`INV-ROOT-ISOLATION`: zero commits or dirty files on root `master`).
 
 ## Deployment Model
-Describe the operational runtime model, scheduling, and system deployment architecture.
+`alexhraber.github.io` is a static GitHub Pages Jekyll site (`product_type = "documentation_or_site"`). There is no runtime application server, database daemon, or container workload in production:
+- **Site publication**: Merging a validated PR to `master` triggers GitHub Pages' stock Jekyll build, compiling `index.html` and `_includes/profile-portrait.html` against synced `README.md` and publishing to `https://alexhraber.github.io/`.
+- **Inbound profile sync**: `.github/workflows/profile-readme-pr.yml` triggers when `alexhraber/alexhraber` pushes to `sync-profile-readme`, opening or updating a reviewable PR into `master`.
+- **Decapod state plane**: Configured in `.decapod/config.toml` as `[repo].backend = "local"` with `[state] backend = "sidecar"`, `suffix = ".decapod"`, `remote_url = "https://github.com/alexhraber/alexhraber.github.io.decapod.git"`, and `private_only = true`.
+
+## Decapod v0.204.0 Lift-and-Shift ETL Cutover Receipt (`#9`)
+- **Tooling**: Host `decapod 0.204.0` (`/opt/homebrew/bin/decapod`).
+- **Source SQLite DB**: `/Users/arx/src/alexhraber.github.io/.decapod/data/decapod.db` (`2,846,720` bytes; `sha256:806260e2c6de89105ba526e6ef39def74761b7e53954c146a7ba778792fb524b`).
+- **Pre-v1 Backup**: `/Users/arx/src/alexhraber.github.io/.decapod/data/decapod.db.pre-v1-backup` (`backup_sha256_intact: true`, identical SHA-256).
+- **Parity & Reclamation**: `36` tables migrated and verified (`verified_ok: true`, `row_count_mismatches: []`, `sha256_mismatches: []`); `4,926` source rows -> `1,008` exported rows; `3,918` ephemeral broker-read rows reclaimed (`~1,675,259` bytes est.); `8` active tasks migrated, `1` completed task archived, `0` approvals, `0` knowledge entries, `0` Plane-4 witness rows migrated.
+- **Live Sidecar Store**: Bare Git repo at `/Users/arx/src/alexhraber.github.io.decapod` (`170,785` bytes live disk footprint vs `2,846,720` bytes legacy SQLite), pushed via explicit `refs/decapod/*:refs/decapod/*` (`38` refs) to verified private remote `https://github.com/alexhraber/alexhraber.github.io.decapod` (`isPrivate: true`).
+- **Zero-Recurrence Guarantee**: Post-cutover `decapod state status` reports `physical_state_backend = "sidecar"` and `legacy_sqlite_bytes = null`; `decapod.db` is never recreated during normal Decapod operations or `decapod validate`.
 
 ## Service Level Objectives
 | SLI | SLO Target | Measurement Window | Owner |
 |---|---|---|---|
-| Availability | 99.9% | 30d | TBD |
-| P95 latency | TBD | 7d | TBD |
-| Error rate | < 1% | 7d | TBD |
+| Static site availability | Managed by GitHub Pages | 30d | `alexhraber` |
+| Static site check pass rate (`site-static`) | 100% on `master` | Per PR | `alexhraber` |
+| Pages Jekyll build success | 100% on `master` merges | Per merge | `alexhraber` |
+| Sidecar state parity (`decapod state verify`) | 0 row / SHA-256 mismatches | Per cutover / audit | `alexhraber` |
 
-## Monitoring
-| Signal | Metric | Threshold | Alert |
-|---|---|---|---|
-| Traffic | requests/sec | baseline drift | warn |
-| Latency | p95/p99 | threshold breach | page |
-| Reliability | error ratio | threshold breach | page |
-| Saturation | cpu/memory/queue depth | sustained high | page |
+## Monitoring & Health Checks
+- **Static contract check**: `python3 scripts/check_site.py` (enforced via `[proof.commands]`).
+- **Control-plane state check**: `decapod state status --format json` and `decapod state verify --format json` confirm sidecar health, remote CAS lease operation, and absence of legacy `decapod.db`.
+- **Sidecar privacy check**: `gh repo view alexhraber/alexhraber.github.io.decapod --json isPrivate` must always return `true`.
+- **Pages deployment health**: GitHub Pages `pages-build-deployment` workflow status and live HTTP 200 verification at `https://alexhraber.github.io/`.
 
-## Health Checks
-- Liveness:
-- Readiness:
-- Dependency health:
-- Synthetic transaction:
+## Incident Response & Rollback Strategy
+- **Site rendering or Liquid regression**: Revert the offending merge commit on `master` via standard PR; GitHub Pages automatically redeploys the prior static build.
+- **Sidecar push/ref safety**: Always push `refs/decapod/*:refs/decapod/*` (never `--all`) to a newly provisioned sidecar remote before running any `decapod` command so `fetch_control_refs` (`git fetch --prune`) cannot prune local refs against an empty remote.
+- **Emergency state rollback**: `.decapod/data/decapod.db.pre-v1-backup` preserves the exact pre-cutover SQLite database (`sha256:806260e2c6de89105ba526e6ef39def74761b7e53954c146a7ba778792fb524b`) on the local host if rollback to SQLite were ever required.
 
-## Incident Response
-- Detection:
-- Triage:
-- Mitigation:
-- Communication:
-- Post-mortem:
-
-## Rollout Strategy
-- Blue/green deployment:
-- Canary release:
-- Rolling update:
-- Feature flags:
-
-## Capacity Planning
-- Traffic patterns:
-- Resource utilization:
-- Scaling triggers:
-
-## Logging
-Use `structlog` (or stdlib logging JSON formatter) with request_id, task_id, and outcome fields.
+## Capacity Planning & Logging
+- **Capacity**: Static HTML, CSS, progressive-enhancement JS, and PDF assets stay well under GitHub Pages size limits; bare sidecar compresses migrated operational tables to `170,785` bytes (`~94.0%` smaller than the `2,846,720`-byte SQLite store).
+- **Logging**: Build and workflow logs reside in GitHub Actions / GitHub Pages deployment logs; local Decapod traces reside in `.decapod/data/state-traces.jsonl` (gitignored runtime ephemeral).
 
 ## Secrets Management
 | Secret | Source | Rotation | Consumer |
 |---|---|---|---|
-| External service auth material | managed runtime configuration | periodic | runtime services |
-| Artifact signing material | managed signing service/local secure store | periodic | release pipeline |
+| `GITHUB_TOKEN` | Ephemeral GitHub Actions token | Per workflow run | `.github/workflows/profile-readme-pr.yml` |
+| Sidecar SSH / GitHub auth | Host SSH key / `gh` CLI credentials | Host-managed | `alexhraber/alexhraber.github.io.decapod` (private) |
 
-## Security Testing
+## Security Testing & Compliance
 | Test Type | Cadence | Tooling |
 |---|---|---|
-| SAST | each PR | language linters/scanners |
-| Dependency scan | each PR + weekly | supply-chain tools |
-| DAST/pentest | scheduled | external/internal |
-
-## Compliance and Audit
-- Regulatory scope:
-- Audit evidence location:
-- Exception process:
+| Jekyll template, asset & marker integrity | Each PR | `scripts/check_site.py` |
+| Governance, proof & spec validation | Each PR | `decapod validate` / `.github/workflows/decapod-validate.yml` |
+| Sidecar repository privacy enforcement | Cutover & periodic audit | `gh repo view ... --json isPrivate` (`private_only = true`) |
 
 ## Pre-Promotion Security Checklist
-- [ ] Threat model updated for changed surfaces.
-- [ ] Auth/authz tests pass.
-- [ ] Dependency vulnerability scan reviewed.
-- [ ] No unresolved critical/high security findings.
+- [x] `scripts/check_site.py` verifies valid HTML/Liquid structure, local assets, and README marker parsing.
+- [x] `alexhraber/alexhraber.github.io.decapod` verified `isPrivate: true` and configured with `private_only = true`.
+- [x] `decapod validate` passes on the exact candidate commit before PR creation.
+- [x] No secrets committed to tracked repository files or living specs.
 
 <!-- decapod:capability-overlay:background-processing:start -->
 

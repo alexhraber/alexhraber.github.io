@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "baseline": {
-    "accepted_commit": "df998cbe0235ac7fb1ed6b57f94242f94a54322f",
+    "accepted_commit": "486d4b64746776ec81213d60cf498087b76351c0",
     "policy": {
       "change_control": {
         "requires_human_review": true,
@@ -22,35 +22,33 @@
     }
   },
   "change": {
-    "id": "change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
-    "base_commit": "df998cbe0235ac7fb1ed6b57f94242f94a54322f",
+    "id": "change_01MAT6Q12MBCR9GBP87X7M1X1P",
+    "base_commit": "486d4b64746776ec81213d60cf498087b76351c0",
     "target_base": "origin/master"
   },
   "claims": {
-    "claim-site-sync-400-2x2": {
-      "statement": "alexhraber.github.io mirrors alexhraber/alexhraber@71cecb7 verbatim with 400+ ★, symmetric 2x2 flagship grid, @alexhraber twitter:creator, and passes decapod validate",
-      "falsifier": "scripts/check_site.py, README parity check, or decapod validate fails",
+    "claim-sidecar-etl-cutover": {
+      "statement": "Migrated alexhraber.github.io legacy SQLite decapod.db (2,846,720 bytes, 36 tables, 4,926 source rows) to private Memoria Git sidecar alexhraber/alexhraber.github.io.decapod with verified parity and zero decapod.db recreation",
+      "falsifier": "decapod state verify reports verified_ok=false or any row/SHA-256 mismatch, decapod.db reappears, alexhraber/alexhraber.github.io.decapod is not private, or decapod validate fails",
       "status": "supported",
       "proof_refs": [
-        "site-parity-and-meta",
-        "site-static"
+        "decapod state verify --dir /Users/arx/src/alexhraber.github.io --format json",
+        "gh repo view alexhraber/alexhraber.github.io.decapod --json isPrivate"
       ]
     }
   },
   "checkpoints": [
     {
-      "id": "chk-site-sync-400-2x2",
-      "summary": "Sync 400+ ★ README from alexhraber@71cecb7, align 2x2 flagship grid, fix @alexhraber metadata, and align Decapod 0.200.0",
-      "input_digest": "sha256:34c24210d02009b1945074b64acbc6ac254413965679a57550d7ebee7af72adc"
-    },
-    {
-      "id": "chk-site-sync-rebased",
-      "summary": "Rebase 2x2 flagship grid, @alexhraber metadata, and Decapod 0.200.0 governance onto merged PR #7 (2334f05afc5b)",
-      "input_digest": "sha256:606cf8c19315e269d756e92195f1429130c1a842160133e61f1231733d92485e"
+      "id": "cp-sidecar-cutover",
+      "summary": "Cut over alexhraber.github.io Decapod state config and living specs to private Memoria Git sidecar alexhraber/alexhraber.github.io.decapod (v0.204.0, Closes #9)",
+      "input_digest": "sha256:21a1d8a1d1d068cfc3938f276f1ff9efcc09f62b781ca5def83458498d86984d",
+      "proof_refs": [
+        "decapod state verify: verified_ok=true (36 tables, 0 mismatches)"
+      ]
     }
   ],
   "intents": {
-    "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D": {
+    "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P": {
       "acceptance_criteria": [],
       "assumptions": [],
       "boundaries": [
@@ -60,14 +58,14 @@
         "root"
       ],
       "created_sequence": 1,
-      "id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+      "id": "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P",
       "instruction_origin": {
         "source_ref": "caller:unverified"
       },
       "out_of_scope": [],
       "proof_requirements": [],
-      "raw_intent": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
-      "refined_intent": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
+      "raw_intent": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.github.io.decapod, Closes #9)",
+      "refined_intent": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.github.io.decapod, Closes #9)",
       "status": "refined",
       "updated_sequence": 3
     }
@@ -80,7 +78,7 @@
       },
       "deferred_questions": [],
       "human_questions": [],
-      "intent": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
+      "intent": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.github.io.decapod, Closes #9)",
       "phases": [],
       "proof_hooks": [
         "decapod validate"
@@ -90,80 +88,80 @@
         {
           "disposition": "updated",
           "path": ".decapod/managed/specs/ARCHITECTURE.md",
-          "reason": "Re-verified after rebasing onto merged PR #7 (2334f05afc5b); symmetric 2x2 flagship grid, @alexhraber twitter:creator, and decapod-validate.yml coverage intact",
+          "reason": "Documented 4-plane Memoria Git sidecar store boundaries and ADR-004 v0.204.0 lift-and-shift ETL receipt",
           "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
-          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
-          "spec_material_hash": "4c574377bf7bcee7c7a95f7868caa2d18fbfc1106ae219bb1bb1eef34436cced"
+          "reviewed_diff_fingerprint": "5234d7072bc29bbd0dc71eea54cf43ac0e83d2a81e26b125a895b5d1ff3a4fcf",
+          "spec_material_hash": "a25c24d922e172e0b4a314af26c656db0fa2c9c4cf0dc26ac10cecfed5de5068"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/INTERFACES.md",
-          "reason": "All 12 profile:* Liquid markers verified intact after PR #7 rebase",
+          "reason": "Jekyll Liquid README marker parser contract and profile-readme-pr workflow interfaces are unchanged by internal Decapod state backend migration",
           "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
-          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
+          "reviewed_diff_fingerprint": "5234d7072bc29bbd0dc71eea54cf43ac0e83d2a81e26b125a895b5d1ff3a4fcf",
           "spec_material_hash": "1c1e5160a52361ca62f7fa4c71f929fb9a52e54a1c85cbbfe59f1c46971e2968"
         },
         {
-          "disposition": "unchanged_with_reason",
+          "disposition": "updated",
           "path": ".decapod/managed/specs/OPERATIONS.md",
-          "reason": "GitHub Pages deploy workflow unchanged",
+          "reason": "Replaced template placeholders with grounded alexhraber.github.io operational posture and v0.204.0 sidecar ETL cutover receipt, rollback backup, and privacy guarantees",
           "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
-          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
-          "spec_material_hash": "1c6e2a2585e800487d904f8b18bbed1fd606fd050981cd703e847431f49bdab7"
+          "reviewed_diff_fingerprint": "5234d7072bc29bbd0dc71eea54cf43ac0e83d2a81e26b125a895b5d1ff3a4fcf",
+          "spec_material_hash": "71a6b397a464b5d72f7ffb635b9e666d9f717b24ebb80f3e4d41a18f0941f755"
         },
         {
           "disposition": "unchanged_with_reason",
           "path": ".decapod/managed/specs/SECURITY.md",
-          "reason": "Static Jekyll build with zero runtime dependencies unchanged",
+          "reason": "Static GitHub Pages security boundaries unchanged; sidecar private_only=true policy and isPrivate=true remote verification documented in OPERATIONS.md and config.toml",
           "reviewed_code_fingerprint": "5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34",
-          "reviewed_diff_fingerprint": "ea758958fa7098acefce8bde95e89dae572da8a7dbfaf0444638620fb81915e8",
+          "reviewed_diff_fingerprint": "5234d7072bc29bbd0dc71eea54cf43ac0e83d2a81e26b125a895b5d1ff3a4fcf",
           "spec_material_hash": "b9d04e9e901988450f24fd9cc14f3ecc866e08f6d47bad1c980d50e1a4377a90"
         }
       ],
       "state": "APPROVED",
       "stop_conditions": [],
-      "title": "Validate and publish synced alexhraber/alexhraber#6 profile README to alexhraber.github.io",
+      "title": "Wave 2C lift-and-shift ETL cutover to Memoria sidecar (alexhraber.github.io.decapod, Closes #9)",
       "todo_ids": [
-        "docs_01majrw8w1ba4qmd"
+        "cicd_01mat6n02qxwfj7b"
       ],
       "unknowns": [],
       "unresolved_contradictions": [],
-      "updated_at": "1798074504Z"
+      "updated_at": "1798323444Z"
     },
     "trajectory": {
       "active_boundaries": [
         "Current claimed task and isolated work branch"
       ],
-      "artifact_hash": "sha256:5d5c493f81d528f580c108e02f6580805f4af381045d12f06a50adb776386790",
+      "artifact_hash": "sha256:2694c2dced19a641794b48037ea918df988c85be085ef2a57da9480f9249c7b5",
       "checks": [
         {
-          "name": "site-parity-and-meta",
+          "name": "private-sidecar-remote",
           "status": "passed"
         },
         {
-          "name": "site-static",
+          "name": "state-verify",
           "status": "passed"
         }
       ],
-      "current_phase": "intent",
+      "current_phase": "verify",
       "custody": {
         "events": [
           {
             "event_id": "event:2",
-            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+            "intent_id": "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P",
             "kind": "created",
             "sequence": 2
           },
           {
             "event_id": "event:3",
-            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+            "intent_id": "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P",
             "kind": "refined",
             "sequence": 3
           },
           {
-            "detail": "trajectory:branch_01MAJS6V0DT700V1EGZS1DMHJC",
+            "detail": "trajectory:branch_01MAT6Q1FQEC44MBYA0R0A1N4V",
             "event_id": "event:4",
-            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+            "intent_id": "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P",
             "kind": "trajectory_step_recorded",
             "sequence": 4
           }
@@ -172,24 +170,39 @@
         "next_sequence": 4,
         "schema_version": "1.1.0",
         "trajectories": {
-          "branch_01MAJS6V0DT700V1EGZS1DMHJC": {
+          "branch_01MAT6Q1FQEC44MBYA0R0A1N4V": {
             "evidence_only": true,
-            "id": "branch_01MAJS6V0DT700V1EGZS1DMHJC",
-            "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
+            "id": "branch_01MAT6Q1FQEC44MBYA0R0A1N4V",
+            "intent_id": "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P",
             "steps": [
               {
-                "action": "trajectory.record",
+                "action": "verify",
+                "command": "decapod state migrate --dir /Users/arx/src/alexhraber.github.io --format json",
                 "custody_event_id": "event:4",
                 "observations": [
-                  "README.md",
-                  "index.html",
-                  "assets/profile/site.css",
-                  "scripts/check_site.py",
-                  "Synced exact canonical README.md from alexhraber/alexhraber@71cecb7 (400+ ★ verified across 448 public non-fork stars), switched 4-card .flagship-grid to symmetric 2x2 on desktop, added min-width:0 containment, corrected twitter:creator to @alexhraber, added decapod-validate.yml coverage, and aligned Decapod 0.200.0 entrypoints"
+                  ".decapod/config.toml",
+                  ".github/workflows/decapod-validate.yml",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/README.md",
+                  ".decapod/managed/specs/INTERFACES.md",
+                  ".decapod/managed/specs/SECURITY.md",
+                  ".decapod/config.toml",
+                  ".decapod/managed/specs/ARCHITECTURE.md",
+                  ".decapod/managed/specs/OPERATIONS.md",
+                  ".decapod/managed/specs/README.md",
+                  ".decapod/managed/.manifest.json",
+                  ".decapod/managed/Dockerfile.decapod",
+                  "AGENTS.md",
+                  "CLAUDE.md",
+                  "CODEX.md",
+                  "GEMINI.md",
+                  "decapod state verify: verified_ok=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], backup_sha256_intact=true",
+                  "gh repo view alexhraber/alexhraber.github.io.decapod: isPrivate=true, 38 refs/decapod/* pushed"
                 ],
                 "proof_refs": [
-                  "site-static",
-                  "site-parity-and-meta"
+                  "state-verify",
+                  "private-sidecar-remote"
                 ],
                 "scope": [
                   "root"
@@ -201,29 +214,49 @@
           }
         }
       },
-      "declared_commands": [],
+      "declared_commands": [
+        "decapod rpc --op specs.refresh",
+        "decapod state migrate --dir /Users/arx/src/alexhraber.github.io --format json",
+        "decapod state verify --dir /Users/arx/src/alexhraber.github.io --format json",
+        "decapod validate --format json"
+      ],
       "destination": "pull request",
       "evidence": [
-        "Synced exact canonical README.md from alexhraber/alexhraber@71cecb7 (400+ ★ verified across 448 public non-fork stars), switched 4-card .flagship-grid to symmetric 2x2 on desktop, added min-width:0 containment, corrected twitter:creator to @alexhraber, added decapod-validate.yml coverage, and aligned Decapod 0.200.0 entrypoints"
+        "decapod state verify: verified_ok=true, tables_checked=36, row_count_mismatches=[], sha256_mismatches=[], backup_sha256_intact=true",
+        "gh repo view alexhraber/alexhraber.github.io.decapod: isPrivate=true, 38 refs/decapod/* pushed"
       ],
       "inspected_files": [
-        "README.md",
-        "assets/profile/site.css",
-        "index.html",
-        "scripts/check_site.py"
+        ".decapod/config.toml",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/INTERFACES.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        ".decapod/managed/specs/SECURITY.md",
+        ".github/workflows/decapod-validate.yml"
       ],
-      "intent_id": "intent:change_01MAJS6TT2FKNR0B7DXZ1M3J5D",
-      "modified_files": [],
+      "intent_id": "intent:change_01MAT6Q12MBCR9GBP87X7M1X1P",
+      "modified_files": [
+        ".decapod/config.toml",
+        ".decapod/managed/.manifest.json",
+        ".decapod/managed/Dockerfile.decapod",
+        ".decapod/managed/specs/ARCHITECTURE.md",
+        ".decapod/managed/specs/OPERATIONS.md",
+        ".decapod/managed/specs/README.md",
+        "AGENTS.md",
+        "CLAUDE.md",
+        "CODEX.md",
+        "GEMINI.md"
+      ],
       "next_transitions": [
         "Refine plan and declare falsifiable checks"
       ],
       "repo_scope": [
         "root"
       ],
-      "run_id": "branch_01MAJS6V0DT700V1EGZS1DMHJC",
+      "run_id": "branch_01MAT6Q1FQEC44MBYA0R0A1N4V",
       "schema_version": "1.1.0",
       "shortcut_risk_signals": [],
-      "task_id": "docs_01majrw8w1ba4qmd",
+      "task_id": "cicd_01mat6n02qxwfj7b",
       "tool_calls": [],
       "unresolved_assumptions": []
     }

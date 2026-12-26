@@ -22,7 +22,7 @@ primary_languages = ["html", "css", "markdown"]
 detected_surfaces = ["html", "css", "jekyll", "github-actions"]
 external_tracker = false
 container_workspaces = true
-mode = "local"
+backend = "local"
 declared_capabilities = [
     "background-processing",
     "infrastructure-management",
@@ -78,3 +78,11 @@ provider = "decapod"
 
 [context]
 declared_sources = []
+
+[state]
+backend = "sidecar"
+suffix = ".decapod"
+remote_url = "https://github.com/alexhraber/alexhraber.github.io.decapod.git"
+remote_provisioning = "manual"
+private_only = true
+sync_interval_secs = 30
