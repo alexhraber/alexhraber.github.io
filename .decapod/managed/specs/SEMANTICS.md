@@ -85,7 +85,7 @@ Generated capability obligations: `background-processing` is declared for this p
 
 ## Codebase Attestation
 
-- Repository signal fingerprint: `5b5ca6ca300a69564668ee878aa140c835cf622171910913a8fb44f970433a34`
+- Repository signal fingerprint: `43e87af9211eaeb35b6ddbc63fcaf205325e707d3cb33543d5c3deede60cc9cc`
 - Significant implementation surfaces: `.github/` (2 files), `README.md/` (1 files), `assets/` (3 files), `scripts/` (1 files)
 - Refreshed from the current codebase by `decapod rpc --op specs.refresh`
 <!-- decapod:codebase-attestation:end -->

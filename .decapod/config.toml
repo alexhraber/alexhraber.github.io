@@ -68,7 +68,7 @@ reason = "GitHub Actions workflow opens/updates pull requests from sync-profile-
 
 [proof.required_profile]
 id = "repo.pr-readiness.v1"
-reviewed_sources_digest = "sha256:0b939c5d174f3bdccae1fc535253408e3c7460d935b231b92678557dade8b4f4"
+reviewed_sources_digest = "sha256:7a4bf095ee3a6863bd7e03768a46c05be06d894bb0c3c5e6ba2748910b231d26"
 
 [custody]
 isolation = "container"
